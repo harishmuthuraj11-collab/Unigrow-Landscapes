@@ -10,11 +10,14 @@ dotenv.config();
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
-const DATA_DIR = path.resolve(__dirname, "data");
+const IS_SERVERLESS = Boolean(process.env.VERCEL || process.env.AWS_LAMBDA_FUNCTION_NAME);
+const DATA_DIR = IS_SERVERLESS
+  ? path.join("/tmp", "unigrow-data")
+  : path.resolve(__dirname, "data");
 const ENQUIRIES_FILE = path.join(DATA_DIR, "enquiries.json");
 const SUBSCRIBERS_FILE = path.join(DATA_DIR, "subscribers.json");
 
-const app = express();
+export const app = express();
 const PORT = Number(process.env.PORT || 3001);
 
 app.use(cors());
@@ -29,12 +32,18 @@ async function ensureJsonFile(filePath: string) {
   }
 }
 
-async function appendRecord<T>(filePath: string, record: T) {
-  await ensureJsonFile(filePath);
-  const raw = await fs.readFile(filePath, "utf-8");
-  const list = JSON.parse(raw) as T[];
-  list.push(record);
-  await fs.writeFile(filePath, JSON.stringify(list, null, 2) + "\n", "utf-8");
+async function appendRecord<T>(filePath: string, record: T): Promise<boolean> {
+  try {
+    await ensureJsonFile(filePath);
+    const raw = await fs.readFile(filePath, "utf-8");
+    const list = JSON.parse(raw) as T[];
+    list.push(record);
+    await fs.writeFile(filePath, JSON.stringify(list, null, 2) + "\n", "utf-8");
+    return true;
+  } catch (err) {
+    console.warn("Local JSON persistence unavailable:", err);
+    return false;
+  }
 }
 
 function isValidEmail(email: string) {
@@ -50,6 +59,7 @@ app.get("/api/health", (_req, res) => {
   res.json({
     status: "ok",
     service: "unigrow-landscapes-api",
+    environment: IS_SERVERLESS ? "serverless" : "node",
     timestamp: new Date().toISOString(),
   });
 });
@@ -118,7 +128,7 @@ app.post("/api/enquiries", async (req, res) => {
       sourcePage: String(sourcePage).trim(),
     };
 
-    await appendRecord(ENQUIRIES_FILE, entry);
+    const persisted = await appendRecord(ENQUIRIES_FILE, entry);
 
     let emailDelivered = false;
     if (process.env.SMTP_HOST && process.env.SMTP_USER && process.env.SMTP_PASS) {
@@ -173,11 +183,20 @@ app.post("/api/enquiries", async (req, res) => {
       }
     }
 
+    if (!persisted && !emailDelivered && !supabaseSynced) {
+      res.status(503).json({
+        ok: false,
+        error:
+          "Enquiry storage and email delivery are not configured in this deployment. Please contact +91 7904883484 or info@unigrowlandscapes.com directly.",
+      });
+      return;
+    }
+
     res.status(201).json({
       ok: true,
       id: entry.id,
       createdAt: entry.createdAt,
-      persisted: true,
+      persisted,
       emailDelivered,
       supabaseSynced,
       message: `Enquiry ${entry.id} recorded successfully. Our Coimbatore / Dharmapuri team will contact you shortly.`,
@@ -199,12 +218,26 @@ app.post("/api/newsletter", async (req, res) => {
       return;
     }
 
-    await ensureJsonFile(SUBSCRIBERS_FILE);
-    const raw = await fs.readFile(SUBSCRIBERS_FILE, "utf-8");
-    const list = JSON.parse(raw) as Array<{ email: string; subscribedAt: string }>;
-    if (!list.some((item) => item.email === email)) {
-      list.push({ email, subscribedAt: new Date().toISOString() });
-      await fs.writeFile(SUBSCRIBERS_FILE, JSON.stringify(list, null, 2) + "\n", "utf-8");
+    let saved = false;
+    try {
+      await ensureJsonFile(SUBSCRIBERS_FILE);
+      const raw = await fs.readFile(SUBSCRIBERS_FILE, "utf-8");
+      const list = JSON.parse(raw) as Array<{ email: string; subscribedAt: string }>;
+      if (!list.some((item) => item.email === email)) {
+        list.push({ email, subscribedAt: new Date().toISOString() });
+        await fs.writeFile(SUBSCRIBERS_FILE, JSON.stringify(list, null, 2) + "\n", "utf-8");
+      }
+      saved = true;
+    } catch (err) {
+      console.warn("Newsletter persistence unavailable:", err);
+    }
+
+    if (!saved) {
+      res.status(503).json({
+        ok: false,
+        error: "Subscription storage is unavailable right now. Please email info@unigrowlandscapes.com.",
+      });
+      return;
     }
 
     res.status(201).json({
@@ -217,22 +250,26 @@ app.post("/api/newsletter", async (req, res) => {
   }
 });
 
-// Serve built frontend in production
-const distDir = path.resolve(__dirname, "..", "dist");
-app.use(express.static(distDir));
-app.get("*", async (req, res, next) => {
-  if (req.path.startsWith("/api")) {
-    next();
-    return;
-  }
-  try {
-    await fs.access(path.join(distDir, "index.html"));
-    res.sendFile(path.join(distDir, "index.html"));
-  } catch {
-    res.status(404).json({ error: "Frontend build not found. Run npm run build first." });
-  }
-});
+// Serve built frontend when running as a standalone Node/Express server
+if (!IS_SERVERLESS) {
+  const distDir = path.resolve(__dirname, "..", "dist");
+  app.use(express.static(distDir));
+  app.get("*", async (req, res, next) => {
+    if (req.path.startsWith("/api")) {
+      next();
+      return;
+    }
+    try {
+      await fs.access(path.join(distDir, "index.html"));
+      res.sendFile(path.join(distDir, "index.html"));
+    } catch {
+      res.status(404).json({ error: "Frontend build not found. Run npm run build first." });
+    }
+  });
 
-app.listen(PORT, () => {
-  console.log(`Unigrow API server listening on http://localhost:${PORT}`);
-});
+  app.listen(PORT, "0.0.0.0", () => {
+    console.log(`Unigrow API server listening on http://localhost:${PORT}`);
+  });
+}
+
+export default app;
