@@ -12,8 +12,8 @@ export function LoadingScreen() {
   useEffect(() => {
     if (!visible) return;
     sessionStorage.setItem("unigrow_intro_seen", "1");
-    const t1 = window.setTimeout(() => setFading(true), 520);
-    const t2 = window.setTimeout(() => setVisible(false), 880);
+    const t1 = window.setTimeout(() => setFading(true), 480);
+    const t2 = window.setTimeout(() => setVisible(false), 820);
     return () => {
       window.clearTimeout(t1);
       window.clearTimeout(t2);
@@ -25,12 +25,12 @@ export function LoadingScreen() {
   return (
     <div
       aria-hidden="true"
-      className={`fixed inset-0 z-[100] flex flex-col items-center justify-center bg-[#073B2D] transition-opacity duration-350 ${
+      className={`fixed inset-0 z-[100] flex flex-col items-center justify-center bg-[#EFE7DC]/95 backdrop-blur-2xl transition-opacity duration-350 ${
         fading ? "opacity-0 pointer-events-none" : "opacity-100"
       }`}
     >
       <div className="relative flex flex-col items-center gap-5">
-        <div className="relative h-24 w-24 rounded-full p-1 ring-2 ring-[#B9D96C]/45 shadow-2xl bg-[#F4EBDD]">
+        <div className="relative h-24 w-24 rounded-full p-1 ring-2 ring-[#3F5E47]/25 shadow-[0_20px_50px_rgba(43,33,26,0.12)] bg-white">
           <img
             src={COMPANY.logoUrl}
             alt="Unigrow Garden Shop & Landscapes"
@@ -38,10 +38,10 @@ export function LoadingScreen() {
           />
         </div>
         <div className="text-center">
-          <p className="font-editorial text-2xl font-semibold tracking-wide text-[#F4EBDD]">
+          <p className="font-editorial text-2xl font-semibold tracking-wide text-[#2B211A]">
             UNIGROW
           </p>
-          <p className="font-mono-label mt-1 text-[10px] text-[#B9D96C]">
+          <p className="font-mono-label mt-1 text-[10px] text-[#3F5E47]">
             Garden Shop &amp; Landscapes
           </p>
         </div>

@@ -22,14 +22,14 @@ export function QuoteModal({
       role="dialog"
       aria-modal="true"
       aria-label="Request a Free Consultation or Quote"
-      className="fixed inset-0 z-[80] flex items-center justify-center bg-[#041E17]/80 backdrop-blur-md p-4 overflow-y-auto"
+      className="fixed inset-0 z-[80] flex items-center justify-center bg-[#2B211A]/45 backdrop-blur-md p-4 overflow-y-auto"
     >
-      <div className="relative w-full max-w-2xl rounded-3xl border border-[#F4EBDD]/20 bg-[#0D4939] p-6 sm:p-8 shadow-2xl my-8">
+      <div className="relative w-full max-w-2xl rounded-[32px] glass-frosted bg-[#FAF6F0]/95 p-6 sm:p-8 shadow-2xl my-8 text-[#2B211A]">
         <button
           type="button"
           onClick={onClose}
           aria-label="Close modal"
-          className="absolute right-5 top-5 inline-flex h-9 w-9 items-center justify-center rounded-full border border-[#F4EBDD]/20 bg-[#073B2D] text-[#F8F5EC] hover:bg-[#17634B] cursor-pointer"
+          className="absolute right-5 top-5 inline-flex h-9 w-9 items-center justify-center rounded-full border border-[#2B211A]/15 bg-white/85 text-[#2B211A] hover:bg-white cursor-pointer"
         >
           <X className="h-4 w-4" />
         </button>
@@ -38,19 +38,21 @@ export function QuoteModal({
           <img
             src={COMPANY.logoUrl}
             alt="Unigrow"
-            className="h-10 w-10 rounded-full bg-[#F4EBDD] p-0.5 object-contain"
+            className="h-10 w-10 rounded-full bg-white p-0.5 ring-1 ring-[#2B211A]/10 object-contain"
           />
           <div>
-            <p className="font-mono-label text-[10px] text-[#B9D96C]">
+            <p className="font-mono-label text-[10px] text-[#3F5E47]">
               Unigrow Consultation Desk
             </p>
-            <h2 className="font-editorial text-2xl sm:text-3xl font-semibold text-[#F8F5EC]">
-              {defaultProduct ? `Enquire: ${defaultProduct}` : "Get a Free Consultation & Quote"}
+            <h2 className="font-editorial text-2xl sm:text-3xl font-semibold text-[#2B211A]">
+              {defaultProduct
+                ? `Enquire: ${defaultProduct}`
+                : "Get a Free Consultation & Quote"}
             </h2>
           </div>
         </div>
 
-        <p className="text-sm text-[#F4EBDD]/80 mb-5">
+        <p className="text-sm text-[#5A493C] mb-5">
           Share your outdoor space or supply requirements and our Coimbatore / Dharmapuri
           horticulture team will prepare a tailored plan.
         </p>

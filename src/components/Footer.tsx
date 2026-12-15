@@ -39,13 +39,13 @@ export function Footer() {
   }
 
   return (
-    <footer className="relative bg-[#073B2D] text-[#F8F5EC] border-t border-[#F4EBDD]/15">
-      <div className="mx-auto max-w-[1320px] px-4 sm:px-8 pt-16 pb-10">
+    <footer className="relative mt-8 px-4 sm:px-8 pb-8 pt-6">
+      <div className="mx-auto max-w-[1280px] rounded-[32px] glass-champagne px-6 sm:px-10 pt-12 pb-8 text-[#2B211A]">
         <div className="grid gap-10 lg:grid-cols-12">
           {/* Brand Column */}
           <div className="lg:col-span-4 space-y-5">
             <Link to="/" className="inline-flex items-center gap-3.5">
-              <span className="h-14 w-14 rounded-full bg-[#F4EBDD] p-0.5 ring-2 ring-[#B9D96C]/40 shadow-md shrink-0">
+              <span className="h-14 w-14 rounded-full bg-white p-0.5 ring-1 ring-[#2B211A]/10 shadow-sm shrink-0">
                 <img
                   src={COMPANY.logoUrl}
                   alt="Unigrow Garden Shop & Landscapes Logo"
@@ -53,25 +53,25 @@ export function Footer() {
                 />
               </span>
               <div>
-                <p className="font-editorial text-2xl font-semibold tracking-wide text-[#F8F5EC]">
+                <p className="font-editorial text-2xl font-semibold tracking-wide text-[#2B211A]">
                   UNIGROW
                 </p>
-                <p className="text-xs tracking-[0.14em] uppercase text-[#D9C3A0]">
+                <p className="text-xs tracking-[0.14em] uppercase text-[#7D6D5F]">
                   Garden Shop &amp; Landscapes
                 </p>
               </div>
             </Link>
 
-            <p className="text-sm leading-relaxed text-[#F4EBDD]/80 max-w-sm">
+            <p className="text-sm leading-relaxed text-[#5A493C] max-w-sm">
               Founded in 2013 by Dr. P. Vimalanathan and part of{" "}
-              <span className="text-[#F8F5EC] font-medium">{COMPANY.parentCompany}</span>.
+              <span className="text-[#2B211A] font-medium">{COMPANY.parentCompany}</span>.
               Transforming residential, commercial, and institutional spaces across Tamil
               Nadu while exporting horticultural supplies worldwide.
             </p>
 
             {/* Newsletter */}
             <div className="pt-2">
-              <p className="font-mono-label text-[10.5px] text-[#B9D96C] mb-2">
+              <p className="font-mono-label text-[10.5px] text-[#3F5E47] mb-2">
                 Seasonal Garden Notes
               </p>
               <form onSubmit={handleSubscribe} className="flex gap-2 max-w-sm">
@@ -81,12 +81,12 @@ export function Footer() {
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="Enter your email"
                   aria-label="Email address for garden notes"
-                  className="flex-1 rounded-full border border-[#F4EBDD]/20 bg-[#0D4939] px-4 py-2 text-xs text-[#F8F5EC] placeholder-[#D9C3A0]/60 focus:border-[#B9D96C] focus:outline-none"
+                  className="flex-1 rounded-full border border-[#2B211A]/15 bg-white/80 px-4 py-2 text-xs text-[#2B211A] placeholder-[#7D6D5F] focus:border-[#3F5E47] focus:outline-none"
                 />
                 <button
                   type="submit"
                   disabled={loading}
-                  className="inline-flex items-center gap-1 rounded-full bg-[#D9C3A0] hover:bg-[#B9D96C] px-4 py-2 text-xs font-semibold text-[#193D2D] transition-colors cursor-pointer"
+                  className="inline-flex items-center gap-1 rounded-full bg-[#3F5E47] hover:bg-[#2B211A] px-4 py-2 text-xs font-semibold text-[#FAF6F0] transition-colors cursor-pointer"
                 >
                   <span>{loading ? "..." : "Join"}</span>
                   <ArrowRight className="h-3.5 w-3.5" />
@@ -95,7 +95,7 @@ export function Footer() {
               {status && (
                 <p
                   className={`mt-2 flex items-center gap-1.5 text-xs ${
-                    status.ok ? "text-[#B9D96C]" : "text-amber-200"
+                    status.ok ? "text-[#3F5E47]" : "text-[#8B4C3B]"
                   }`}
                 >
                   {status.ok && <CheckCircle2 className="h-3.5 w-3.5" />}
@@ -105,10 +105,10 @@ export function Footer() {
             </div>
           </div>
 
-          {/* Quick Navigation & Services */}
+          {/* Quick Navigation */}
           <div className="sm:col-span-6 lg:col-span-2 space-y-3">
-            <h3 className="font-mono-label text-[11px] text-[#D9C3A0]">Navigation</h3>
-            <ul className="space-y-2 text-sm text-[#F4EBDD]/80">
+            <h3 className="font-mono-label text-[11px] text-[#7D6D5F]">Navigation</h3>
+            <ul className="space-y-2 text-sm text-[#5A493C]">
               {[
                 { label: "Home", to: "/" },
                 { label: "About Us", to: "/about" },
@@ -122,7 +122,7 @@ export function Footer() {
                 <li key={item.to}>
                   <Link
                     to={item.to}
-                    className="hover:text-[#B9D96C] transition-colors"
+                    className="hover:text-[#3F5E47] transition-colors"
                   >
                     {item.label}
                   </Link>
@@ -131,16 +131,17 @@ export function Footer() {
             </ul>
           </div>
 
+          {/* Services & Products */}
           <div className="sm:col-span-6 lg:col-span-3 space-y-3">
-            <h3 className="font-mono-label text-[11px] text-[#D9C3A0]">
+            <h3 className="font-mono-label text-[11px] text-[#7D6D5F]">
               Services &amp; Products
             </h3>
-            <ul className="space-y-2 text-sm text-[#F4EBDD]/80">
+            <ul className="space-y-2 text-sm text-[#5A493C]">
               {SERVICES.map((s) => (
                 <li key={s.slug}>
                   <Link
                     to={`/services/${s.slug}`}
-                    className="hover:text-[#B9D96C] transition-colors"
+                    className="hover:text-[#3F5E47] transition-colors"
                   >
                     {s.title}
                   </Link>
@@ -154,7 +155,7 @@ export function Footer() {
                   <Link
                     key={cat}
                     to={`/products?category=${encodeURIComponent(cat)}`}
-                    className="rounded-full border border-[#F4EBDD]/15 bg-[#0D4939]/70 px-2.5 py-0.5 text-[11px] text-[#D9C3A0] hover:border-[#B9D96C]/50 hover:text-[#B9D96C]"
+                    className="rounded-full border border-[#2B211A]/12 bg-white/65 px-2.5 py-0.5 text-[11px] text-[#5A493C] hover:border-[#3F5E47]/40 hover:text-[#3F5E47]"
                   >
                     {cat}
                   </Link>
@@ -164,41 +165,41 @@ export function Footer() {
 
           {/* Offices & Direct Contact */}
           <div className="lg:col-span-3 space-y-4">
-            <h3 className="font-mono-label text-[11px] text-[#D9C3A0]">
+            <h3 className="font-mono-label text-[11px] text-[#7D6D5F]">
               Offices &amp; Contact
             </h3>
-            <div className="space-y-3 text-xs leading-relaxed text-[#F4EBDD]/80">
+            <div className="space-y-3 text-xs leading-relaxed text-[#5A493C]">
               <div className="flex items-start gap-2.5">
-                <MapPin className="h-4 w-4 text-[#B9D96C] shrink-0 mt-0.5" />
+                <MapPin className="h-4 w-4 text-[#3F5E47] shrink-0 mt-0.5" />
                 <div>
-                  <p className="font-semibold text-[#F8F5EC]">Coimbatore Office</p>
+                  <p className="font-semibold text-[#2B211A]">Coimbatore Office</p>
                   <p>{COMPANY.offices[0].address}</p>
                 </div>
               </div>
               <div className="flex items-start gap-2.5">
-                <MapPin className="h-4 w-4 text-[#B9D96C] shrink-0 mt-0.5" />
+                <MapPin className="h-4 w-4 text-[#3F5E47] shrink-0 mt-0.5" />
                 <div>
-                  <p className="font-semibold text-[#F8F5EC]">Dharmapuri Office</p>
+                  <p className="font-semibold text-[#2B211A]">Dharmapuri Office</p>
                   <p>{COMPANY.offices[1].address}</p>
                 </div>
               </div>
               <div className="flex items-center gap-2.5 pt-1">
-                <Mail className="h-4 w-4 text-[#B9D96C] shrink-0" />
+                <Mail className="h-4 w-4 text-[#3F5E47] shrink-0" />
                 <a
                   href={`mailto:${COMPANY.email}`}
-                  className="hover:text-[#B9D96C] transition-colors"
+                  className="hover:text-[#3F5E47] transition-colors"
                 >
                   {COMPANY.email}
                 </a>
               </div>
               <div className="flex items-start gap-2.5">
-                <Phone className="h-4 w-4 text-[#B9D96C] shrink-0 mt-0.5" />
+                <Phone className="h-4 w-4 text-[#3F5E47] shrink-0 mt-0.5" />
                 <div className="flex flex-col gap-0.5">
                   {COMPANY.phones.map((ph) => (
                     <a
                       key={ph}
                       href={`tel:${ph.replace(/\s+/g, "")}`}
-                      className="hover:text-[#B9D96C] transition-colors"
+                      className="hover:text-[#3F5E47] transition-colors"
                     >
                       {ph}
                     </a>
@@ -210,7 +211,7 @@ export function Footer() {
                   href={buildWhatsAppUrl("Hello Unigrow Team, I would like to discuss a garden or landscaping enquiry.")}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 rounded-full border border-[#B9D96C]/40 bg-[#0D4939] px-3.5 py-1.5 text-xs font-medium text-[#B9D96C] hover:bg-[#B9D96C] hover:text-[#193D2D] transition-colors"
+                  className="inline-flex items-center gap-2 rounded-full border border-[#3F5E47]/30 bg-white/75 px-3.5 py-1.5 text-xs font-medium text-[#3F5E47] hover:bg-[#3F5E47] hover:text-[#FAF6F0] transition-colors"
                 >
                   WhatsApp Consultation Desk
                 </a>
@@ -220,7 +221,7 @@ export function Footer() {
         </div>
 
         {/* Bottom Bar */}
-        <div className="mt-12 flex flex-col sm:flex-row items-center justify-between gap-4 border-t border-[#F4EBDD]/15 pt-6 text-xs text-[#D9C3A0]/80">
+        <div className="mt-10 flex flex-col sm:flex-row items-center justify-between gap-4 border-t border-[#2B211A]/10 pt-6 text-xs text-[#7D6D5F]">
           <p>
             &copy; {new Date().getFullYear()} {COMPANY.name} ({COMPANY.parentCompany}). All
             rights reserved.
@@ -232,7 +233,7 @@ export function Footer() {
                 href={soc.href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="hover:text-[#B9D96C] transition-colors"
+                className="hover:text-[#3F5E47] transition-colors"
               >
                 {soc.name}
               </a>

@@ -34,13 +34,13 @@ export function Navbar({ onOpenQuote }: NavbarProps) {
   }, []);
 
   return (
-    <header className="fixed top-3 sm:top-4 left-0 right-0 z-50 px-3 sm:px-6 pointer-events-none">
+    <header className="sticky top-3 sm:top-4 z-50 px-3 sm:px-6 pt-3 sm:pt-4 pointer-events-none">
       <nav
         aria-label="Primary navigation"
-        className={`pointer-events-auto mx-auto flex max-w-[1320px] items-center justify-between rounded-full px-3.5 py-2 sm:px-5 sm:py-2.5 transition-all duration-300 ${
+        className={`pointer-events-auto mx-auto flex max-w-[1280px] items-center justify-between rounded-full px-3.5 py-2 sm:px-5 sm:py-2.5 transition-all duration-300 ${
           scrolled
-            ? "bg-[#073B2D]/88 shadow-[0_18px_45px_rgba(4,24,18,0.45)] border border-[#F4EBDD]/22 backdrop-blur-xl"
-            : "glass-forest shadow-[0_12px_36px_rgba(4,24,18,0.32)]"
+            ? "bg-white/82 shadow-[0_16px_44px_rgba(43,33,26,0.12)] border border-white/90 backdrop-blur-2xl"
+            : "glass-nav"
         }`}
       >
         {/* Left: Original UNIGROW logo + Company name */}
@@ -48,7 +48,7 @@ export function Navbar({ onOpenQuote }: NavbarProps) {
           to="/"
           className="group flex items-center gap-2.5 sm:gap-3 focus:outline-none shrink-0"
         >
-          <span className="flex h-10 w-10 sm:h-11 sm:w-11 items-center justify-center rounded-full bg-[#F4EBDD] p-0.5 ring-1 ring-[#F4EBDD]/40 shadow-sm transition-transform duration-300 group-hover:scale-105">
+          <span className="flex h-10 w-10 sm:h-11 sm:w-11 items-center justify-center rounded-full bg-white p-0.5 ring-1 ring-[#2B211A]/10 shadow-sm transition-transform duration-300 group-hover:scale-105">
             <img
               src={COMPANY.logoUrl}
               alt="Unigrow original logo"
@@ -56,27 +56,27 @@ export function Navbar({ onOpenQuote }: NavbarProps) {
             />
           </span>
           <span className="flex flex-col leading-none">
-            <span className="font-editorial text-lg sm:text-xl font-semibold tracking-wide text-[#F8F5EC]">
+            <span className="font-editorial text-lg sm:text-xl font-semibold tracking-wide text-[#2B211A]">
               UNIGROW
             </span>
-            <span className="text-[10px] sm:text-[11px] tracking-[0.12em] uppercase text-[#D9C3A0]">
+            <span className="text-[10px] sm:text-[11px] tracking-[0.12em] uppercase text-[#7D6D5F]">
               Garden Shop &amp; Landscapes
             </span>
           </span>
         </Link>
 
-        {/* Center/Right Desktop Nav Links */}
-        <div className="hidden lg:flex items-center gap-1 xl:gap-2">
+        {/* Right Desktop Nav Links */}
+        <div className="hidden lg:flex items-center gap-1 xl:gap-1.5">
           {NAV_LINKS.map((link) => (
             <NavLink
               key={link.to}
               to={link.to}
               end={link.to === "/"}
               className={({ isActive }) =>
-                `relative px-3 py-1.5 text-[13.5px] font-medium tracking-wide rounded-full transition-colors duration-200 ${
+                `relative px-3 py-1.5 text-[13.5px] font-medium tracking-wide rounded-full transition-all duration-200 ${
                   isActive
-                    ? "text-[#F8F5EC] bg-[#17634B]/75 after:absolute after:bottom-0.5 after:left-3 after:right-3 after:h-[1.5px] after:bg-[#B9D96C] after:rounded-full"
-                    : "text-[#F4EBDD]/85 hover:text-[#B9D96C] hover:bg-[#17634B]/35"
+                    ? "text-[#2B211A] bg-[#E8DFD3]/85 shadow-sm"
+                    : "text-[#5A493C] hover:text-[#2B211A] hover:bg-white/70"
                 }`
               }
             >
@@ -90,7 +90,7 @@ export function Navbar({ onOpenQuote }: NavbarProps) {
           <button
             type="button"
             onClick={() => onOpenQuote()}
-            className="hidden sm:inline-flex items-center gap-2 rounded-full bg-[#D9C3A0] hover:bg-[#B9D96C] px-4 py-2 text-xs sm:text-[13px] font-semibold text-[#193D2D] shadow-sm transition-all duration-200 hover:-translate-y-0.5 cursor-pointer"
+            className="hidden sm:inline-flex items-center gap-2 rounded-full bg-[#3F5E47] hover:bg-[#2B211A] px-4.5 py-2 text-xs sm:text-[13px] font-semibold text-[#FAF6F0] shadow-sm transition-all duration-200 hover:-translate-y-0.5 cursor-pointer"
           >
             <span>Get a Quote</span>
             <ArrowRight className="h-3.5 w-3.5" />
@@ -101,7 +101,7 @@ export function Navbar({ onOpenQuote }: NavbarProps) {
             aria-label={mobileOpen ? "Close navigation menu" : "Open navigation menu"}
             aria-expanded={mobileOpen}
             onClick={() => setMobileOpen((prev) => !prev)}
-            className="lg:hidden inline-flex h-10 w-10 items-center justify-center rounded-full border border-[#F4EBDD]/20 bg-[#0D4939]/80 text-[#F8F5EC] hover:bg-[#17634B] transition-colors cursor-pointer"
+            className="lg:hidden inline-flex h-10 w-10 items-center justify-center rounded-full border border-[#2B211A]/12 bg-white/80 text-[#2B211A] hover:bg-white transition-colors cursor-pointer"
           >
             {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </button>
@@ -110,7 +110,7 @@ export function Navbar({ onOpenQuote }: NavbarProps) {
 
       {/* Mobile Menu Drawer */}
       {mobileOpen && (
-        <div className="pointer-events-auto lg:hidden mx-auto mt-2 max-w-[1320px] rounded-3xl glass-forest p-4 shadow-2xl border border-[#F4EBDD]/20">
+        <div className="pointer-events-auto lg:hidden mx-auto mt-2 max-w-[1280px] rounded-3xl glass-frosted bg-white/88 p-4 shadow-2xl border border-white/80">
           <div className="flex flex-col gap-1">
             {NAV_LINKS.map((link) => (
               <NavLink
@@ -120,8 +120,8 @@ export function Navbar({ onOpenQuote }: NavbarProps) {
                 className={({ isActive }) =>
                   `flex items-center justify-between rounded-2xl px-4 py-3 text-sm font-medium transition-colors ${
                     isActive
-                      ? "bg-[#17634B] text-[#B9D96C]"
-                      : "text-[#F8F5EC] hover:bg-[#17634B]/50"
+                      ? "bg-[#3F5E47] text-[#FAF6F0]"
+                      : "text-[#2B211A] hover:bg-[#EFE7DC]"
                   }`
                 }
               >
@@ -134,8 +134,8 @@ export function Navbar({ onOpenQuote }: NavbarProps) {
               className={({ isActive }) =>
                 `flex items-center justify-between rounded-2xl px-4 py-3 text-sm font-medium transition-colors ${
                   isActive
-                    ? "bg-[#17634B] text-[#B9D96C]"
-                    : "text-[#F8F5EC] hover:bg-[#17634B]/50"
+                    ? "bg-[#3F5E47] text-[#FAF6F0]"
+                    : "text-[#2B211A] hover:bg-[#EFE7DC]"
                 }`
               }
             >
@@ -148,7 +148,7 @@ export function Navbar({ onOpenQuote }: NavbarProps) {
                 setMobileOpen(false);
                 onOpenQuote();
               }}
-              className="mt-2 flex w-full items-center justify-center gap-2 rounded-full bg-[#B9D96C] px-5 py-3 text-sm font-semibold text-[#193D2D]"
+              className="mt-2 flex w-full items-center justify-center gap-2 rounded-full bg-[#3F5E47] px-5 py-3 text-sm font-semibold text-[#FAF6F0]"
             >
               <span>Get a Quote</span>
               <ArrowRight className="h-4 w-4" />

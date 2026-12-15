@@ -1,16 +1,17 @@
 @import "tailwindcss";
 
 :root {
-  --bg-primary: #0D4939;
-  --bg-secondary: #17634B;
-  --bg-deep: #073B2D;
-  --leaf-green: #76A94A;
-  --lime-accent: #B9D96C;
-  --warm-cream: #F4EBDD;
-  --soft-beige: #D9C3A0;
-  --earth-brown: #76503B;
-  --text-main: #F8F5EC;
-  --text-dark: #193D2D;
+  --bg-ambient: #EDE4D8;
+  --bg-champagne: #F6EFE6;
+  --bg-cream: #FAF6F0;
+  --bg-taupe: #DFD3C3;
+  --ink-primary: #2B211A;
+  --ink-secondary: #5A493C;
+  --ink-muted: #7D6D5F;
+  --sage-deep: #3F5E47;
+  --sage-soft: #63826A;
+  --sage-mist: #E2E9DE;
+  --earth-clay: #8B6B56;
   --font-serif: "Cormorant Garamond", Georgia, serif;
   --font-sans: "Inter Tight", system-ui, -apple-system, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, monospace;
@@ -19,15 +20,15 @@
 @layer base {
   html {
     scroll-behavior: smooth;
-    background-color: var(--bg-primary);
-    color: var(--text-main);
+    background-color: var(--bg-ambient);
+    color: var(--ink-primary);
     font-family: var(--font-sans);
     overflow-x: hidden;
   }
 
   body {
-    background-color: var(--bg-primary);
-    color: var(--text-main);
+    background-color: var(--bg-ambient);
+    color: var(--ink-primary);
     font-family: var(--font-sans);
     overflow-x: hidden;
     -webkit-font-smoothing: antialiased;
@@ -49,30 +50,72 @@
   text-transform: uppercase;
 }
 
-/* Organic Verdant Field layered wave pattern */
-.organic-wave-bg {
-  background-image:
-    radial-gradient(65% 85% at 15% 15%, rgba(23, 99, 75, 0.55) 0%, transparent 60%),
-    radial-gradient(55% 75% at 85% 80%, rgba(118, 169, 74, 0.14) 0%, transparent 60%),
-    linear-gradient(135deg, #073B2D 0%, #0D4939 55%, #083E2F 100%);
+/* Warm Ambient Blurred Backdrop */
+.ambient-canvas {
+  background:
+    radial-gradient(55% 45% at 12% 10%, rgba(217, 195, 160, 0.55) 0%, transparent 65%),
+    radial-gradient(50% 45% at 88% 18%, rgba(162, 184, 154, 0.35) 0%, transparent 65%),
+    radial-gradient(60% 50% at 50% 75%, rgba(226, 211, 192, 0.65) 0%, transparent 70%),
+    linear-gradient(165deg, #EFE7DC 0%, #E7DDD0 50%, #DFD3C3 100%);
 }
 
-/* Floating botanical leaf animations */
+/* Frosted Glass Surfaces */
+.glass-outer-shell {
+  background: rgba(250, 246, 240, 0.72);
+  backdrop-filter: blur(28px) saturate(1.15);
+  -webkit-backdrop-filter: blur(28px) saturate(1.15);
+  border: 1px solid rgba(255, 255, 255, 0.78);
+  box-shadow: 0 32px 90px rgba(43, 33, 26, 0.1);
+}
+
+.glass-frosted {
+  background: rgba(255, 255, 255, 0.58);
+  backdrop-filter: blur(18px) saturate(1.15);
+  -webkit-backdrop-filter: blur(18px) saturate(1.15);
+  border: 1px solid rgba(255, 255, 255, 0.72);
+  box-shadow: 0 18px 46px rgba(43, 33, 26, 0.06);
+}
+
+.glass-champagne {
+  background: linear-gradient(145deg, rgba(247, 241, 233, 0.82), rgba(235, 224, 209, 0.68));
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  box-shadow: 0 16px 40px rgba(43, 33, 26, 0.06);
+}
+
+.glass-sage {
+  background: linear-gradient(145deg, rgba(63, 94, 71, 0.92), rgba(46, 72, 53, 0.92));
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  box-shadow: 0 22px 52px rgba(43, 33, 26, 0.14);
+}
+
+.glass-nav {
+  background: rgba(255, 255, 255, 0.68);
+  backdrop-filter: blur(22px) saturate(1.25);
+  -webkit-backdrop-filter: blur(22px) saturate(1.25);
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  box-shadow: 0 12px 36px rgba(43, 33, 26, 0.08);
+}
+
+/* Floating Image Animations */
 @keyframes floatLeafSlow {
   0%, 100% {
-    transform: translate3d(0, 0, 0) rotate(-1.5deg);
+    transform: translate3d(0, 0, 0) rotate(-1deg);
   }
   50% {
-    transform: translate3d(8px, -14px, 0) rotate(2deg);
+    transform: translate3d(6px, -12px, 0) rotate(1.5deg);
   }
 }
 
 @keyframes floatLeafAlt {
   0%, 100% {
-    transform: translate3d(0, 0, 0) rotate(1.5deg);
+    transform: translate3d(0, 0, 0) rotate(1deg);
   }
   50% {
-    transform: translate3d(-10px, 12px, 0) rotate(-2deg);
+    transform: translate3d(-8px, 10px, 0) rotate(-1.5deg);
   }
 }
 
@@ -82,20 +125,20 @@
     opacity: 0.45;
   }
   100% {
-    transform: translate3d(3%, -2%, 0) scale(1.06);
+    transform: translate3d(3%, -2%, 0) scale(1.05);
     opacity: 0.65;
   }
 }
 
 @keyframes hotspotPulse {
   0% {
-    box-shadow: 0 0 0 0 rgba(185, 217, 108, 0.55);
+    box-shadow: 0 0 0 0 rgba(63, 94, 71, 0.45);
   }
   70% {
-    box-shadow: 0 0 0 14px rgba(185, 217, 108, 0);
+    box-shadow: 0 0 0 12px rgba(63, 94, 71, 0);
   }
   100% {
-    box-shadow: 0 0 0 0 rgba(185, 217, 108, 0);
+    box-shadow: 0 0 0 0 rgba(63, 94, 71, 0);
   }
 }
 
@@ -113,21 +156,6 @@
 
 .animate-hotspot {
   animation: hotspotPulse 2.4s infinite;
-}
-
-/* Botanical glass surfaces */
-.glass-forest {
-  background: rgba(7, 59, 45, 0.72);
-  backdrop-filter: blur(18px) saturate(1.25);
-  -webkit-backdrop-filter: blur(18px) saturate(1.25);
-  border: 1px solid rgba(244, 235, 221, 0.18);
-}
-
-.glass-cream {
-  background: rgba(244, 235, 221, 0.9);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-  border: 1px solid rgba(25, 61, 45, 0.14);
 }
 
 /* Respect reduced motion */
