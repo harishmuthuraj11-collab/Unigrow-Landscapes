@@ -154,10 +154,26 @@ export const COMPANY = {
     },
   ],
   socials: [
-    { name: "YouTube", href: "https://unigrowlandscapes.com/" },
-    { name: "Facebook", href: "https://unigrowlandscapes.com/" },
-    { name: "Instagram", href: "https://unigrowlandscapes.com/" },
-    { name: "LinkedIn", href: "https://unigrowlandscapes.com/" },
+    {
+      name: "Instagram",
+      href: "https://www.instagram.com/unigrow_landscapes?dmpr=MjllbmcxYWVsY3Y4",
+    },
+    {
+      name: "Facebook",
+      href: "https://www.facebook.com/share/1FRbLYAyjd/",
+    },
+    {
+      name: "YouTube",
+      href: "https://youtube.com/@unigrowgardenshoplandscape9744?si=WCi-ZBsR85Cnccj5",
+    },
+    {
+      name: "Twitter",
+      href: "https://x.com/UnigrowS?s=20",
+    },
+    {
+      name: "LinkedIn",
+      href: "https://www.linkedin.com/company/unigrow-garden-shop/",
+    },
   ],
 };
 

@@ -1,172 +1,132 @@
 @import "tailwindcss";
 
 :root {
-  --bg-ambient: #EDE4D8;
-  --bg-champagne: #F6EFE6;
-  --bg-cream: #FAF6F0;
-  --bg-taupe: #DFD3C3;
-  --ink-primary: #2B211A;
-  --ink-secondary: #5A493C;
-  --ink-muted: #7D6D5F;
-  --sage-deep: #3F5E47;
-  --sage-soft: #63826A;
-  --sage-mist: #E2E9DE;
-  --earth-clay: #8B6B56;
-  --font-serif: "Cormorant Garamond", Georgia, serif;
-  --font-sans: "Inter Tight", system-ui, -apple-system, sans-serif;
-  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  --bg-page: #ffffff;
+  --bg-hero: #f5f7f0;
+  --bg-soft: #f7f9f3;
+  --bg-sage-card: #eaefd9;
+  --bg-sage-tint: #e7efe0;
+  --ink-primary: #182919;
+  --ink-secondary: #4e5b4e;
+  --ink-muted: #6c786a;
+  --green-forest: #1d3c20;
+  --green-forest-deep: #17331a;
+  --green-olive: #4e6e2a;
+  --green-olive-hover: #3f5a21;
+  --green-ribbon: #b4c791;
+  --border-subtle: #e4ebe0;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-script: "Caveat", cursive;
 }
 
 @layer base {
   html {
     scroll-behavior: smooth;
-    background-color: var(--bg-ambient);
+    background-color: var(--bg-page);
     color: var(--ink-primary);
     font-family: var(--font-sans);
-    overflow-x: hidden;
+    overflow-x: clip;
   }
 
   body {
-    background-color: var(--bg-ambient);
+    background-color: var(--bg-page);
     color: var(--ink-primary);
     font-family: var(--font-sans);
-    overflow-x: hidden;
+    overflow-x: clip;
     -webkit-font-smoothing: antialiased;
   }
 
-  h1, h2, h3, .font-editorial {
-    font-family: var(--font-serif);
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-sans);
     letter-spacing: -0.02em;
   }
 }
 
-.font-editorial {
-  font-family: var(--font-serif);
+.font-script {
+  font-family: var(--font-script);
 }
 
-.font-mono-label {
-  font-family: var(--font-mono);
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
+/* Template Card & Surface Utilities */
+.tpl-card {
+  background-color: #ffffff;
+  border: 1px solid #e4ebe0;
+  box-shadow: 0 8px 28px rgba(24, 41, 25, 0.05);
 }
 
-/* Warm Ambient Blurred Backdrop */
-.ambient-canvas {
-  background:
-    radial-gradient(55% 45% at 12% 10%, rgba(217, 195, 160, 0.55) 0%, transparent 65%),
-    radial-gradient(50% 45% at 88% 18%, rgba(162, 184, 154, 0.35) 0%, transparent 65%),
-    radial-gradient(60% 50% at 50% 75%, rgba(226, 211, 192, 0.65) 0%, transparent 70%),
-    linear-gradient(165deg, #EFE7DC 0%, #E7DDD0 50%, #DFD3C3 100%);
+.tpl-card-hover {
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
 }
 
-/* Frosted Glass Surfaces */
-.glass-outer-shell {
-  background: rgba(250, 246, 240, 0.72);
-  backdrop-filter: blur(28px) saturate(1.15);
-  -webkit-backdrop-filter: blur(28px) saturate(1.15);
-  border: 1px solid rgba(255, 255, 255, 0.78);
-  box-shadow: 0 32px 90px rgba(43, 33, 26, 0.1);
+.tpl-card-hover:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 16px 38px rgba(24, 41, 25, 0.09);
+  border-color: #c7d6bc;
 }
 
-.glass-frosted {
-  background: rgba(255, 255, 255, 0.58);
-  backdrop-filter: blur(18px) saturate(1.15);
-  -webkit-backdrop-filter: blur(18px) saturate(1.15);
-  border: 1px solid rgba(255, 255, 255, 0.72);
-  box-shadow: 0 18px 46px rgba(43, 33, 26, 0.06);
+.tpl-sage-panel {
+  background-color: #eaefd9;
+  border: 1px solid #dce5ca;
 }
 
-.glass-champagne {
-  background: linear-gradient(145deg, rgba(247, 241, 233, 0.82), rgba(235, 224, 209, 0.68));
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border: 1px solid rgba(255, 255, 255, 0.7);
-  box-shadow: 0 16px 40px rgba(43, 33, 26, 0.06);
+/* Card Fan Carousel Layout & Card Sizing */
+.fan-layout {
+  height: 20rem;
+  min-height: 18rem;
 }
 
-.glass-sage {
-  background: linear-gradient(145deg, rgba(63, 94, 71, 0.92), rgba(46, 72, 53, 0.92));
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border: 1px solid rgba(255, 255, 255, 0.22);
-  box-shadow: 0 22px 52px rgba(43, 33, 26, 0.14);
+.fan-card {
+  position: absolute;
+  width: 11.5rem;
+  height: 15.5rem;
+  will-change: transform, opacity;
 }
 
-.glass-nav {
-  background: rgba(255, 255, 255, 0.68);
-  backdrop-filter: blur(22px) saturate(1.25);
-  -webkit-backdrop-filter: blur(22px) saturate(1.25);
-  border: 1px solid rgba(255, 255, 255, 0.85);
-  box-shadow: 0 12px 36px rgba(43, 33, 26, 0.08);
-}
-
-/* Floating Image Animations */
-@keyframes floatLeafSlow {
-  0%, 100% {
-    transform: translate3d(0, 0, 0) rotate(-1deg);
+@media (min-width: 480px) {
+  .fan-layout {
+    height: 23rem;
   }
-  50% {
-    transform: translate3d(6px, -12px, 0) rotate(1.5deg);
+  .fan-card {
+    width: 13rem;
+    height: 18rem;
   }
 }
 
-@keyframes floatLeafAlt {
-  0%, 100% {
-    transform: translate3d(0, 0, 0) rotate(1deg);
+@media (min-width: 640px) {
+  .fan-layout {
+    height: 25rem;
   }
-  50% {
-    transform: translate3d(-8px, 10px, 0) rotate(-1.5deg);
-  }
-}
-
-@keyframes mistDrift {
-  0% {
-    transform: translate3d(-2%, 0, 0) scale(1);
-    opacity: 0.45;
-  }
-  100% {
-    transform: translate3d(3%, -2%, 0) scale(1.05);
-    opacity: 0.65;
+  .fan-card {
+    width: 14.5rem;
+    height: 20rem;
   }
 }
 
-@keyframes hotspotPulse {
-  0% {
-    box-shadow: 0 0 0 0 rgba(63, 94, 71, 0.45);
+@media (min-width: 768px) {
+  .fan-layout {
+    height: 29rem;
   }
-  70% {
-    box-shadow: 0 0 0 12px rgba(63, 94, 71, 0);
-  }
-  100% {
-    box-shadow: 0 0 0 0 rgba(63, 94, 71, 0);
+  .fan-card {
+    width: 16.5rem;
+    height: 22.5rem;
   }
 }
 
-.animate-float-slow {
-  animation: floatLeafSlow 8s ease-in-out infinite;
-}
-
-.animate-float-alt {
-  animation: floatLeafAlt 10s ease-in-out infinite;
-}
-
-.animate-mist {
-  animation: mistDrift 16s ease-in-out infinite alternate;
-}
-
-.animate-hotspot {
-  animation: hotspotPulse 2.4s infinite;
+@media (min-width: 1024px) {
+  .fan-layout {
+    height: 32rem;
+  }
+  .fan-card {
+    width: 18.5rem;
+    height: 25rem;
+  }
 }
 
 /* Respect reduced motion */
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
-  }
-  .animate-float-slow,
-  .animate-float-alt,
-  .animate-mist,
-  .animate-hotspot {
-    animation: none !important;
   }
 }

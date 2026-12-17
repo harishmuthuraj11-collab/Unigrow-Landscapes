@@ -1,4 +1,5 @@
 import { Link } from "react-router-dom";
+import { motion } from "framer-motion";
 import {
   ArrowRight,
   Award,
@@ -10,9 +11,14 @@ import {
   Phone,
   ShieldCheck,
   Sparkles,
+  Sprout,
+  Users,
 } from "lucide-react";
-import { CinematicHeroStory } from "../components/CinematicHeroStory";
+import { HeroSection } from "../components/HeroSection";
 import { SectionReveal } from "../components/SectionReveal";
+import { FadeIn } from "../components/FadeIn";
+import { Magnet } from "../components/Magnet";
+import { AnimatedText } from "../components/AnimatedText";
 import { ServiceIcon } from "../components/ServiceIcon";
 import { CountUpNumber } from "../components/CountUpNumber";
 import { COMPANY, buildWhatsAppUrl } from "../data/company";
@@ -28,14 +34,9 @@ interface HomePageProps {
 
 const WHY_ICONS = [Award, Compass, Leaf, CheckCircle2, ShieldCheck, Sparkles];
 
-const SPLIT_CARD_TONES: Record<string, string> = {
-  green: "bg-[#E2E9DE]/80 text-[#2B211A]",
-  brown: "bg-[#DFD2C3]/85 text-[#2B211A]",
-  beige: "bg-[#EFE5D8]/85 text-[#2B211A]",
-  forest: "bg-[#D9E2D4]/85 text-[#2B211A]",
-};
-
 export function HomePage({ onOpenQuote }: HomePageProps) {
+  const topServices = SERVICES.slice(0, 4);
+  const extraServices = SERVICES.slice(4);
   const featuredProjects = PROJECTS.filter((p) => p.featured).slice(0, 6);
   const homeTeam = TEAM_MEMBERS.filter(
     (m) =>
@@ -46,184 +47,285 @@ export function HomePage({ onOpenQuote }: HomePageProps) {
   );
 
   return (
-    <div className="text-[#2B211A]">
-      {/* Section 1 – Floating Botanical Hero & Scroll-Based Camera Animation */}
-      <CinematicHeroStory onOpenQuote={() => onOpenQuote()} />
+    <div className="bg-white text-[#182919]">
+      {/* Section 1 – Template Hero + Floating Forest Green Feature Bar */}
+      <HeroSection onOpenQuote={onOpenQuote} />
 
-      {/* Section 2 – Company Introduction */}
-      <section className="relative py-16 sm:py-24 overflow-hidden">
-        <div className="mx-auto max-w-[1280px] px-4 sm:px-8">
+      {/* Section 2 – Grow Together / About Unigrow Section */}
+      <section className="relative overflow-hidden bg-[#F7F9F3] pt-16 pb-20 sm:pt-20 sm:pb-24">
+        <div className="mx-auto max-w-[1240px] px-4 sm:px-6">
           <div className="grid items-center gap-12 lg:grid-cols-12">
-            {/* Asymmetrical Floating Image Arrangement */}
-            <SectionReveal className="lg:col-span-6">
-              <div className="relative grid grid-cols-12 gap-4 items-end">
-                <div className="col-span-7 overflow-hidden rounded-[32px] border border-white/80 bg-white/60 p-2 shadow-[0_24px_60px_rgba(43,33,26,0.10)]">
-                  <img
-                    src="/assets/images/hero/about-story.jpg"
-                    alt="Vibrant Unigrow garden pathway and perennial flower borders"
-                    loading="lazy"
-                    className="h-[340px] sm:h-[430px] w-full rounded-[24px] object-cover transition-transform duration-700 hover:scale-105"
-                  />
-                </div>
-                <div className="col-span-5 space-y-4">
-                  <div className="rounded-[28px] glass-frosted p-5">
-                    <p className="font-editorial text-4xl font-semibold text-[#3F5E47]">
-                      10+
-                    </p>
-                    <p className="font-mono-label mt-1 text-[10px] text-[#7D6D5F]">
-                      Years of Experience
-                    </p>
-                    <p className="mt-2 text-xs text-[#5A493C] leading-relaxed">
-                      Growing from Agile India Exports (2013) into Unigrow Garden Shop
-                      &amp; Landscapes.
-                    </p>
-                  </div>
-                  <div className="overflow-hidden rounded-[28px] border border-white/80 bg-white/60 p-2 shadow-[0_20px_50px_rgba(43,33,26,0.10)]">
-                    <img
-                      src="/assets/images/hero/founder-vimalanathan.jpg"
-                      alt="Dr. P. Vimalanathan, Founder of Unigrow Garden Shop & Landscapes"
-                      loading="lazy"
-                      className="h-[220px] sm:h-[250px] w-full rounded-[20px] object-cover object-top"
-                    />
-                  </div>
-                </div>
-              </div>
-            </SectionReveal>
-
-            {/* Company Narrative */}
-            <SectionReveal delay={0.1} className="lg:col-span-6 space-y-6">
-              <span className="inline-flex items-center gap-2 rounded-full border border-[#3F5E47]/20 bg-white/75 px-3.5 py-1 font-mono-label text-[10.5px] text-[#3F5E47] shadow-sm">
-                Our Story &amp; Founder
-              </span>
-
-              <h2 className="font-editorial text-4xl sm:text-5xl font-semibold leading-[1.05] text-[#2B211A]">
-                Growing Dreams,{" "}
-                <span className="text-[#3F5E47] italic font-medium">
-                  Creating Green Spaces
-                </span>
-              </h2>
-
-              <p className="text-base leading-relaxed text-[#2B211A]/90">
-                Founded by <strong className="text-[#2B211A]">Dr. P. Vimalanathan</strong>{" "}
-                in 2013, Unigrow has evolved from an agricultural export business into a
-                dedicated landscaping and gardening solutions provider.
-              </p>
-
-              <p className="text-sm sm:text-base leading-relaxed text-[#5A493C]">
-                With expertise in horticulture, landscape design, gardening products, and
-                outdoor development, we transform ordinary outdoor spaces into beautiful
-                natural environments—anchored by our showrooms in Coimbatore and Dharmapuri
-                and backed by international export standards across{" "}
-                {COMPANY.exportCountries.slice(0, 6).join(", ")} and beyond.
-              </p>
-
-              <div className="grid grid-cols-2 gap-4 pt-2">
-                <div className="rounded-2xl glass-frosted p-4">
-                  <p className="font-mono-label text-[10px] text-[#3F5E47]">2013 Origin</p>
-                  <p className="mt-1 text-sm font-semibold text-[#2B211A]">
-                    Agile India Exports
-                  </p>
-                  <p className="mt-1 text-xs text-[#5A493C]">
-                    Organic fertilizers, cocopeat &amp; live plant exports.
-                  </p>
-                </div>
-                <div className="rounded-2xl glass-frosted p-4">
-                  <p className="font-mono-label text-[10px] text-[#3F5E47]">
-                    2018 Expansion
-                  </p>
-                  <p className="mt-1 text-sm font-semibold text-[#2B211A]">
-                    Aginex &amp; Unigrow
-                  </p>
-                  <p className="mt-1 text-xs text-[#5A493C]">
-                    Dedicated garden shops &amp; turnkey landscape execution.
-                  </p>
-                </div>
+            {/* Left Copy & Feature Highlights */}
+            <FadeIn x={-40} y={0} delay={0.05} className="lg:col-span-5 space-y-6">
+              <div>
+                <p className="inline-flex items-center gap-1.5 text-sm font-semibold italic text-[#4E6E2A]">
+                  <Leaf className="h-4 w-4" />
+                  <span>Grow Together</span>
+                </p>
+                <h2 className="mt-2 text-3xl sm:text-4xl font-extrabold leading-[1.15] text-[#182919]">
+                  Your Vision,
+                  <br />
+                  Our Green Craft
+                </h2>
+                <AnimatedText
+                  text="Founded by Dr. P. Vimalanathan in 2013, Unigrow connects homeowners, campuses, and institutions with expert horticulture, sustainable landscaping, and global-grade garden supplies."
+                  className="mt-4 text-sm sm:text-[15px] leading-relaxed text-[#526052]"
+                />
               </div>
 
-              <div className="pt-2 flex flex-wrap gap-3">
-                <Link
-                  to="/about"
-                  className="inline-flex items-center gap-2 rounded-full bg-[#3F5E47] hover:bg-[#2B211A] px-6 py-3 text-sm font-semibold text-[#FAF6F0] shadow-md transition-all hover:-translate-y-0.5"
-                >
-                  <span>Explore About Us</span>
-                  <ArrowRight className="h-4 w-4" />
-                </Link>
+              <div className="space-y-4 pt-1">
+                <FadeIn delay={0.12} y={20} className="flex items-start gap-4">
+                  <span className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[#E7EFE0] text-[#4E6E2A]">
+                    <Users className="h-5 w-5" />
+                  </span>
+                  <div>
+                    <h3 className="text-sm font-bold text-[#182919]">
+                      1,200+ Clients &amp; 1,350+ Projects
+                    </h3>
+                    <p className="mt-0.5 text-xs sm:text-[13px] leading-relaxed text-[#526052]">
+                      Trusted across Coimbatore, Dharmapuri, Dindigul, and international
+                      export markets since 2013.
+                    </p>
+                  </div>
+                </FadeIn>
+
+                <FadeIn delay={0.2} y={20} className="flex items-start gap-4">
+                  <span className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[#E7EFE0] text-[#4E6E2A]">
+                    <Leaf className="h-5 w-5" />
+                  </span>
+                  <div>
+                    <h3 className="text-sm font-bold text-[#182919]">
+                      Eco-Conscious Horticulture
+                    </h3>
+                    <p className="mt-0.5 text-xs sm:text-[13px] leading-relaxed text-[#526052]">
+                      Organic cocopeat substrates, bio-fertilizers, and precision drip
+                      irrigation built for lasting plant health.
+                    </p>
+                  </div>
+                </FadeIn>
+              </div>
+
+              <div className="pt-2 flex flex-wrap items-center gap-3">
+                <Magnet padding={90} strength={10}>
+                  <Link
+                    to="/about"
+                    className="inline-flex items-center gap-2 rounded-lg bg-[#4E6E2A] hover:bg-[#3F5A21] px-6 py-3 text-sm font-semibold text-white shadow-sm transition-colors"
+                  >
+                    <span>Learn More</span>
+                    <ArrowRight className="h-4 w-4" />
+                  </Link>
+                </Magnet>
                 <Link
                   to="/team"
-                  className="inline-flex items-center gap-2 rounded-full border border-[#2B211A]/15 bg-white/75 hover:bg-white px-5 py-3 text-sm font-medium text-[#2B211A] transition-colors"
+                  className="inline-flex items-center gap-2 rounded-lg border border-[#D4DFCA] bg-white hover:bg-[#EAEFD9]/60 px-5 py-3 text-sm font-semibold text-[#182919] transition-colors"
                 >
-                  <span>Meet Our Leadership</span>
+                  <span>Meet Our Team</span>
                 </Link>
               </div>
-            </SectionReveal>
+            </FadeIn>
+
+            {/* Right Pale-Sage Highlight Card (Template-Exact) */}
+            <FadeIn x={40} y={0} delay={0.12} className="lg:col-span-7">
+              <div className="relative overflow-hidden rounded-3xl tpl-sage-panel p-5 sm:p-7 shadow-[0_14px_36px_rgba(24,41,25,0.06)]">
+                {/* Subtle Bottom-Right Botanical Leaf Watermark */}
+                <svg
+                  aria-hidden="true"
+                  viewBox="0 0 120 120"
+                  className="pointer-events-none absolute -bottom-2 -right-2 h-28 w-28 text-[#8FA86C]/25"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1.4"
+                >
+                  <path d="M98 112 C86 80 68 50 38 24" />
+                  <path d="M82 88 C98 78 104 60 94 46 C80 54 74 72 82 88 Z" />
+                  <path d="M64 60 C74 44 70 28 56 18 C44 30 48 48 64 60 Z" />
+                  <path d="M58 80 C40 76 26 84 22 100 C38 106 52 96 58 80 Z" />
+                </svg>
+
+                <div className="overflow-hidden rounded-2xl shadow-sm">
+                  <img
+                    src="/assets/images/hero/cottage-garden-night.jpg"
+                    alt="Unigrow timber pergola and lush palm garden courtyard"
+                    loading="lazy"
+                    className="h-56 sm:h-72 w-full object-cover"
+                  />
+                </div>
+
+                <div className="mt-6 space-y-4">
+                  <div>
+                    <h3 className="inline-flex items-center gap-2 text-lg sm:text-xl font-bold text-[#182919]">
+                      <Leaf className="h-4 w-4 text-[#4E6E2A]" />
+                      <span>Create a Greener Tomorrow</span>
+                    </h3>
+                    <AnimatedText
+                      text="Every garden we design and nurture turns ordinary residential, terrace, or commercial grounds into peaceful, sustainable living environments."
+                      className="mt-1.5 text-xs sm:text-sm leading-relaxed text-[#4E5B4E] max-w-xl"
+                    />
+                  </div>
+
+                  {/* Dashed Inner Callout Box */}
+                  <div className="relative z-10 flex flex-col sm:flex-row sm:items-center gap-4 rounded-2xl border border-dashed border-[#A8BE88] bg-[#E2EAD1]/65 p-4 sm:p-5">
+                    <span className="inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-[#4E6E2A] text-white shadow-xs">
+                      <Sprout className="h-6 w-6" />
+                    </span>
+                    <div className="flex-1">
+                      <h4 className="text-sm sm:text-base font-bold text-[#182919]">
+                        Start Your Dream Landscape Project
+                      </h4>
+                      <p className="mt-1 text-xs leading-relaxed text-[#4E5B4E]">
+                        We guide you step-by-step from 2D/3D masterplanning to planting,
+                        irrigation, and ongoing maintenance.
+                      </p>
+                      <button
+                        type="button"
+                        onClick={() => onOpenQuote()}
+                        className="mt-2.5 inline-flex items-center gap-1.5 text-xs font-bold text-[#1D3C20] hover:text-[#4E6E2A] transition-colors cursor-pointer"
+                      >
+                        <span>Get Started</span>
+                        <ArrowRight className="h-3.5 w-3.5" />
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </FadeIn>
           </div>
         </div>
       </section>
 
-      {/* Section 3 – Rooted Services */}
-      <section className="relative py-14 sm:py-20">
-        <div className="mx-auto max-w-[1280px] px-4 sm:px-8">
-          <SectionReveal>
-            <div className="rounded-[34px] glass-champagne p-6 sm:p-10">
-              <div className="flex items-center justify-center gap-4 mb-8 sm:mb-10">
-                <span className="h-[1px] w-12 sm:w-24 bg-[#2B211A]/20" />
-                <span className="font-mono-label text-xs sm:text-sm text-[#3F5E47] tracking-[0.28em]">
-                  Rooted Services
-                </span>
-                <span className="h-[1px] w-12 sm:w-24 bg-[#2B211A]/20" />
-              </div>
+      {/* Section 3 – What We Offer / Professional Garden Services (4-Card Template Grid) */}
+      <section className="bg-white py-16 sm:py-22">
+        <div className="mx-auto max-w-[1240px] px-4 sm:px-6">
+          <SectionReveal className="text-center max-w-2xl mx-auto mb-12">
+            <p className="inline-flex items-center gap-1.5 text-sm font-semibold italic text-[#4E6E2A]">
+              <Leaf className="h-4 w-4" />
+              <span>What We Offer</span>
+            </p>
+            <h2 className="mt-1.5 text-3xl sm:text-4xl font-extrabold text-[#182919]">
+              Professional Garden Services
+            </h2>
+            <p className="mt-3 text-sm text-[#526052]">
+              Complete horticultural, design, water-feature, and irrigation solutions
+              tailored to residential, commercial, and institutional properties.
+            </p>
+          </SectionReveal>
 
-              <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6">
-                {SERVICES.map((service) => (
-                  <Link
-                    key={service.slug}
-                    to={`/services/${service.slug}`}
-                    className="group relative flex flex-col justify-between rounded-[24px] p-5 glass-frosted hover:bg-white/85 transition-all duration-300 hover:-translate-y-1.5"
-                  >
+          {/* 4-Column Template Card Row */}
+          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+            {topServices.map((service, idx) => (
+              <SectionReveal key={service.slug} delay={idx * 0.08}>
+                <Link
+                  to={`/services/${service.slug}`}
+                  className="group flex h-full flex-col overflow-hidden rounded-2xl tpl-card tpl-card-hover"
+                >
+                  <div className="relative h-44 overflow-hidden bg-[#F5F7F0]">
+                    <img
+                      src={service.heroImage}
+                      alt={service.title}
+                      loading="lazy"
+                      className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                    />
+                  </div>
+
+                  {/* Overlapping Olive Icon Badge */}
+                  <div className="relative z-10 -mt-6 ml-5 inline-flex h-12 w-12 items-center justify-center rounded-xl border-4 border-white bg-[#4E6E2A] text-white shadow-sm group-hover:bg-[#1D3C20] transition-colors">
+                    <ServiceIcon name={service.iconName} className="h-5 w-5" />
+                  </div>
+
+                  <div className="flex flex-1 flex-col justify-between px-5 pt-3 pb-5">
                     <div>
-                      <div className="mb-4 inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-[#E2E9DE] text-[#3F5E47] group-hover:bg-[#3F5E47] group-hover:text-[#FAF6F0] transition-colors duration-300">
-                        <ServiceIcon name={service.iconName} className="h-6 w-6" />
-                      </div>
-                      <h3 className="font-editorial text-xl font-semibold text-[#2B211A] group-hover:text-[#3F5E47] transition-colors">
+                      <h3 className="text-lg font-bold text-[#182919] group-hover:text-[#4E6E2A] transition-colors">
                         {service.shortTitle}
                       </h3>
-                      <p className="mt-2 text-xs leading-relaxed text-[#5A493C]">
+                      <p className="mt-2 text-xs sm:text-[13px] leading-relaxed text-[#526052]">
                         {service.summary}
                       </p>
                     </div>
-                    <span className="mt-4 inline-flex items-center gap-1.5 font-mono-label text-[10px] text-[#3F5E47]">
-                      <span>Explore Service</span>
+                    <span className="mt-4 inline-flex items-center gap-1.5 text-xs font-bold text-[#182919] group-hover:text-[#4E6E2A] transition-colors">
+                      <span>Learn More</span>
                       <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1" />
                     </span>
+                  </div>
+                </Link>
+              </SectionReveal>
+            ))}
+          </div>
+
+          {/* Remaining 2 Services + Link to Full Services Page */}
+          {extraServices.length > 0 && (
+            <div className="mt-6 grid gap-6 md:grid-cols-2">
+              {extraServices.map((service, idx) => (
+                <SectionReveal key={service.slug} delay={idx * 0.1}>
+                  <Link
+                    to={`/services/${service.slug}`}
+                    className="group flex flex-col sm:flex-row items-stretch overflow-hidden rounded-2xl tpl-card tpl-card-hover"
+                  >
+                    <div className="sm:w-44 h-40 sm:h-auto shrink-0 overflow-hidden bg-[#F5F7F0]">
+                      <img
+                        src={service.heroImage}
+                        alt={service.title}
+                        loading="lazy"
+                        className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                      />
+                    </div>
+                    <div className="flex flex-1 flex-col justify-between p-5">
+                      <div>
+                        <div className="flex items-center gap-2.5">
+                          <span className="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-[#E7EFE0] text-[#4E6E2A]">
+                            <ServiceIcon name={service.iconName} className="h-4 w-4" />
+                          </span>
+                          <h3 className="text-base font-bold text-[#182919] group-hover:text-[#4E6E2A] transition-colors">
+                            {service.title}
+                          </h3>
+                        </div>
+                        <p className="mt-2 text-xs leading-relaxed text-[#526052]">
+                          {service.summary}
+                        </p>
+                      </div>
+                      <span className="mt-3 inline-flex items-center gap-1.5 text-xs font-bold text-[#4E6E2A]">
+                        <span>Explore Service</span>
+                        <ArrowRight className="h-3.5 w-3.5" />
+                      </span>
+                    </div>
                   </Link>
-                ))}
-              </div>
+                </SectionReveal>
+              ))}
             </div>
-          </SectionReveal>
+          )}
+
+          <div className="mt-8 text-center">
+            <Link
+              to="/services"
+              className="inline-flex items-center gap-2 rounded-lg border border-[#D4DFCA] bg-[#F7F9F3] hover:bg-[#EAEFD9] px-6 py-2.5 text-xs sm:text-sm font-semibold text-[#182919] transition-colors"
+            >
+              <span>View All Services &amp; Specifications</span>
+              <ArrowRight className="h-4 w-4 text-[#4E6E2A]" />
+            </Link>
+          </div>
         </div>
       </section>
 
-      {/* Section 4 – Featured Projects */}
-      <section className="relative py-16 sm:py-24">
-        <div className="mx-auto max-w-[1280px] px-4 sm:px-8">
-          <SectionReveal className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+      {/* Section 4 – Featured Projects Showcase */}
+      <section className="bg-[#F7F9F3] py-16 sm:py-22 border-y border-[#E4EBE0]">
+        <div className="mx-auto max-w-[1240px] px-4 sm:px-6">
+          <SectionReveal className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
             <div>
-              <span className="font-mono-label text-[11px] text-[#3F5E47]">
-                Portfolio Highlights
-              </span>
-              <h2 className="font-editorial mt-2 text-4xl sm:text-5xl font-semibold text-[#2B211A]">
-                Landscapes That{" "}
-                <span className="text-[#3F5E47] italic font-medium">Inspire</span>
+              <p className="inline-flex items-center gap-1.5 text-sm font-semibold italic text-[#4E6E2A]">
+                <Leaf className="h-4 w-4" />
+                <span>Portfolio Highlights</span>
+              </p>
+              <h2 className="mt-1.5 text-3xl sm:text-4xl font-extrabold text-[#182919]">
+                Landscapes That Inspire
               </h2>
             </div>
-            <div className="max-w-md space-y-3">
-              <p className="text-sm text-[#5A493C] leading-relaxed">
-                Explore real gardens, stone water features, automated irrigation setups,
-                and 2D/3D masterplans crafted by the Unigrow team.
+            <div className="max-w-md space-y-2.5">
+              <p className="text-xs sm:text-sm text-[#526052] leading-relaxed">
+                Explore authentic gardens, stone water features, automated irrigation
+                setups, and 2D/3D masterplans crafted by the Unigrow team.
               </p>
               <Link
                 to="/projects"
-                className="inline-flex items-center gap-2 text-xs font-mono-label text-[#3F5E47] hover:text-[#2B211A] transition-colors"
+                className="inline-flex items-center gap-1.5 text-xs font-bold text-[#4E6E2A] hover:text-[#1D3C20] transition-colors"
               >
                 <span>Open Full Project Gallery</span>
                 <ArrowRight className="h-3.5 w-3.5" />
@@ -231,88 +333,38 @@ export function HomePage({ onOpenQuote }: HomePageProps) {
             </div>
           </SectionReveal>
 
-          {/* Split Frosted Cards */}
-          <div className="grid gap-6 md:grid-cols-2">
-            {featuredProjects.slice(0, 4).map((proj, idx) => {
-              const toneKey = ["green", "brown", "beige", "forest"][idx % 4];
-              const toneCls = SPLIT_CARD_TONES[toneKey];
-              return (
-                <SectionReveal key={proj.id} delay={idx * 0.06}>
-                  <Link
-                    to={`/projects?category=${encodeURIComponent(proj.category)}`}
-                    className="group grid grid-cols-1 sm:grid-cols-12 overflow-hidden rounded-[28px] border border-white/80 bg-white/60 shadow-[0_20px_50px_rgba(43,33,26,0.08)] backdrop-blur-lg transition-all duration-300 hover:-translate-y-1.5"
-                  >
-                    <div className="sm:col-span-7 relative h-60 sm:h-72 overflow-hidden p-2">
-                      <img
-                        src={proj.image}
-                        alt={proj.name}
-                        loading="lazy"
-                        className="h-full w-full rounded-[20px] object-cover transition-transform duration-700 group-hover:scale-106"
-                      />
-                    </div>
-                    <div
-                      className={`sm:col-span-5 flex flex-col justify-between p-6 ${toneCls}`}
-                    >
-                      <div>
-                        <span className="font-mono-label text-[9.5px] text-[#3F5E47]">
-                          {proj.category}
-                        </span>
-                        <h3 className="font-editorial mt-2 text-2xl font-semibold leading-tight text-[#2B211A]">
-                          {proj.name}
-                        </h3>
-                        <p className="mt-2 text-xs text-[#5A493C] line-clamp-3 leading-relaxed">
-                          {proj.description}
-                        </p>
-                      </div>
-                      <div className="mt-5 flex items-center justify-between">
-                        <span className="text-[11px] font-medium text-[#7D6D5F]">
-                          {proj.location}
-                        </span>
-                        <span className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-[#2B211A]/20 bg-white/75 text-[#2B211A] transition-transform duration-300 group-hover:translate-x-1">
-                          <ArrowRight className="h-4 w-4" />
-                        </span>
-                      </div>
-                    </div>
-                  </Link>
-                </SectionReveal>
-              );
-            })}
-          </div>
-
-          {/* Asymmetrical Featured Pair */}
-          <div className="mt-6 grid gap-6 md:grid-cols-12">
-            {featuredProjects.slice(4, 6).map((proj, idx) => (
-              <SectionReveal
-                key={proj.id}
-                delay={0.12 + idx * 0.08}
-                className={idx === 0 ? "md:col-span-7" : "md:col-span-5"}
-              >
+          <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+            {featuredProjects.map((proj, idx) => (
+              <SectionReveal key={proj.id} delay={(idx % 3) * 0.08}>
                 <Link
                   to={`/projects?category=${encodeURIComponent(proj.category)}`}
-                  className="group relative block h-72 sm:h-80 overflow-hidden rounded-[28px] border border-white/80 bg-white/60 p-2 shadow-[0_22px_54px_rgba(43,33,26,0.09)]"
+                  className="group flex h-full flex-col overflow-hidden rounded-2xl tpl-card tpl-card-hover"
                 >
-                  <div className="relative h-full w-full overflow-hidden rounded-[22px]">
+                  <div className="relative h-56 overflow-hidden bg-[#EAEFD9]">
                     <img
                       src={proj.image}
                       alt={proj.name}
                       loading="lazy"
-                      className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-106"
+                      className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
                     />
-                    <div className="absolute inset-0 bg-gradient-to-t from-[#2B211A]/85 via-[#2B211A]/25 to-transparent" />
-                    <div className="absolute inset-x-0 bottom-0 p-6 flex items-end justify-between gap-4">
-                      <div>
-                        <span className="inline-block rounded-full bg-white/90 px-3 py-0.5 font-mono-label text-[9.5px] font-semibold text-[#3F5E47]">
-                          {proj.category}
-                        </span>
-                        <h3 className="font-editorial mt-2 text-2xl font-semibold text-[#FAF6F0]">
-                          {proj.name}
-                        </h3>
-                        <p className="mt-1 text-xs text-[#FAF6F0]/85 max-w-md line-clamp-2">
-                          {proj.description}
-                        </p>
-                      </div>
-                      <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-white/90 text-[#2B211A] transition-transform group-hover:scale-110">
-                        <ArrowRight className="h-4 w-4" />
+                    <span className="absolute left-3.5 top-3.5 rounded-full bg-white/95 px-3 py-1 text-[11px] font-semibold text-[#4E6E2A] shadow-xs">
+                      {proj.category}
+                    </span>
+                  </div>
+                  <div className="flex flex-1 flex-col justify-between p-5">
+                    <div>
+                      <h3 className="text-lg font-bold text-[#182919] group-hover:text-[#4E6E2A] transition-colors">
+                        {proj.name}
+                      </h3>
+                      <p className="mt-2 text-xs leading-relaxed text-[#526052] line-clamp-3">
+                        {proj.description}
+                      </p>
+                    </div>
+                    <div className="mt-4 pt-3 border-t border-[#E4EBE0] flex items-center justify-between text-xs">
+                      <span className="font-medium text-[#6C786A]">{proj.location}</span>
+                      <span className="inline-flex items-center gap-1 font-bold text-[#4E6E2A]">
+                        <span>View</span>
+                        <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1" />
                       </span>
                     </div>
                   </div>
@@ -323,68 +375,67 @@ export function HomePage({ onOpenQuote }: HomePageProps) {
         </div>
       </section>
 
-      {/* Section 5 & 6 – Why Choose Unigrow + Verified Statistics */}
-      <section className="relative py-16 sm:py-24">
-        <div className="mx-auto max-w-[1280px] px-4 sm:px-8">
-          <div className="rounded-[34px] glass-champagne p-6 sm:p-10 lg:p-12">
-            <div className="grid gap-12 lg:grid-cols-12 items-start">
-              {/* Left Visual + Verified Statistics */}
-              <SectionReveal className="lg:col-span-5 space-y-6">
-                <span className="font-mono-label text-[11px] text-[#3F5E47]">
-                  Why Choose Unigrow?
-                </span>
-                <h2 className="font-editorial text-4xl sm:text-5xl font-semibold leading-[1.06] text-[#2B211A]">
-                  Rooted in Quality.{" "}
-                  <span className="text-[#3F5E47] italic font-medium">
-                    Growing with Trust.
-                  </span>
-                </h2>
-                <p className="text-sm sm:text-base leading-relaxed text-[#5A493C]">
-                  Every lawn, terrace, waterfall, and orchard we nurture combines
-                  horticultural science with dependable on-site execution.
-                </p>
+      {/* Section 5 – Why Choose Unigrow + Verified Statistics */}
+      <section className="bg-white py-16 sm:py-22">
+        <div className="mx-auto max-w-[1240px] px-4 sm:px-6">
+          <div className="rounded-3xl tpl-sage-panel p-6 sm:p-10 lg:p-12">
+            <div className="grid gap-10 lg:grid-cols-12 items-start">
+              {/* Left Info + Verified Stats */}
+              <FadeIn x={-30} y={0} className="lg:col-span-5 space-y-6">
+                <div>
+                  <p className="inline-flex items-center gap-1.5 text-sm font-semibold italic text-[#4E6E2A]">
+                    <Leaf className="h-4 w-4" />
+                    <span>Why Choose Unigrow?</span>
+                  </p>
+                  <h2 className="mt-1.5 text-3xl sm:text-4xl font-extrabold leading-tight text-[#182919]">
+                    Rooted in Quality. Growing with Trust.
+                  </h2>
+                  <p className="mt-3 text-sm leading-relaxed text-[#4E5B4E]">
+                    Every lawn, terrace, waterfall, and orchard we nurture combines
+                    horticultural science with dependable on-site execution.
+                  </p>
+                </div>
 
-                {/* Verified Statistics (Section 6) */}
-                <div className="grid grid-cols-2 gap-4 pt-2">
+                <div className="grid grid-cols-2 gap-4">
                   {COMPANY.verifiedStats.map((stat) => (
                     <div
                       key={stat.label}
-                      className="rounded-3xl glass-frosted bg-white/75 p-5"
+                      className="rounded-2xl bg-white border border-[#DCE5CA] p-5 shadow-xs"
                     >
-                      <p className="font-editorial text-4xl sm:text-5xl font-semibold text-[#3F5E47]">
+                      <p className="text-3xl sm:text-4xl font-extrabold text-[#4E6E2A]">
                         <CountUpNumber target={stat.value} suffix={stat.suffix} />
                       </p>
-                      <p className="font-mono-label mt-2 text-[10px] text-[#5A493C]">
+                      <p className="mt-1.5 text-xs font-semibold text-[#4E5B4E]">
                         {stat.label}
                       </p>
                     </div>
                   ))}
                 </div>
 
-                <div className="overflow-hidden rounded-[28px] border border-white/80 bg-white/60 p-2 shadow-lg">
+                <div className="overflow-hidden rounded-2xl border-2 border-white shadow-sm">
                   <img
                     src="/assets/images/hero/nursery-tray.png"
                     alt="Unigrow nursery specialist holding potted plants"
                     loading="lazy"
-                    className="h-64 w-full rounded-[20px] object-cover"
+                    className="h-56 w-full object-cover"
                   />
                 </div>
-              </SectionReveal>
+              </FadeIn>
 
               {/* Right 6 Pillars */}
               <div className="lg:col-span-7 grid gap-4 sm:grid-cols-2">
                 {COMPANY.whyChoose.map((item, idx) => {
                   const Icon = WHY_ICONS[idx % WHY_ICONS.length];
                   return (
-                    <SectionReveal key={item.title} delay={idx * 0.05}>
-                      <div className="h-full rounded-[26px] glass-frosted p-6 hover:bg-white/85 transition-all duration-300 hover:-translate-y-1">
-                        <div className="mb-4 inline-flex h-11 w-11 items-center justify-center rounded-2xl bg-[#E2E9DE] text-[#3F5E47]">
+                    <SectionReveal key={item.title} delay={idx * 0.08}>
+                      <div className="h-full rounded-2xl bg-white border border-[#DCE5CA] p-5 shadow-xs hover:border-[#4E6E2A]/40 transition-colors">
+                        <div className="mb-3 inline-flex h-10 w-10 items-center justify-center rounded-xl bg-[#E7EFE0] text-[#4E6E2A]">
                           <Icon className="h-5 w-5" />
                         </div>
-                        <h3 className="font-editorial text-2xl font-semibold text-[#2B211A]">
+                        <h3 className="text-base font-bold text-[#182919]">
                           {item.title}
                         </h3>
-                        <p className="mt-2 text-sm leading-relaxed text-[#5A493C]">
+                        <p className="mt-1.5 text-xs sm:text-[13px] leading-relaxed text-[#526052]">
                           {item.description}
                         </p>
                       </div>
@@ -397,75 +448,77 @@ export function HomePage({ onOpenQuote }: HomePageProps) {
         </div>
       </section>
 
-      {/* Section 7 – Products ("Everything Your Garden Needs") */}
-      <section className="relative py-16 sm:py-24">
-        <div className="mx-auto max-w-[1280px] px-4 sm:px-8">
-          <SectionReveal className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+      {/* Section 6 – Unigrow Garden Shop Products */}
+      <section className="bg-[#F7F9F3] py-16 sm:py-22 border-y border-[#E4EBE0]">
+        <div className="mx-auto max-w-[1240px] px-4 sm:px-6">
+          <SectionReveal className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
             <div>
-              <span className="font-mono-label text-[11px] text-[#3F5E47]">
-                Unigrow Garden Shop
-              </span>
-              <h2 className="font-editorial mt-2 text-4xl sm:text-5xl font-semibold text-[#2B211A]">
-                Everything Your{" "}
-                <span className="text-[#3F5E47] italic font-medium">Garden Needs</span>
+              <p className="inline-flex items-center gap-1.5 text-sm font-semibold italic text-[#4E6E2A]">
+                <Leaf className="h-4 w-4" />
+                <span>Unigrow Garden Shop</span>
+              </p>
+              <h2 className="mt-1.5 text-3xl sm:text-4xl font-extrabold text-[#182919]">
+                Everything Your Garden Needs
               </h2>
             </div>
             <div className="max-w-md space-y-3">
-              <p className="text-sm text-[#5A493C] leading-relaxed">
+              <p className="text-xs sm:text-sm text-[#526052] leading-relaxed">
                 From live plants, designer planters, and plant gifts to export-grade
                 cocopeat, organic manures, bio-fertilizers, grow bags, and irrigation
                 hardware.
               </p>
-              <Link
-                to="/products"
-                className="inline-flex items-center gap-2 rounded-full bg-[#3F5E47] px-5 py-2.5 text-xs font-semibold text-[#FAF6F0] hover:bg-[#2B211A] transition-colors"
-              >
-                <span>Browse All 10 Categories</span>
-                <ArrowRight className="h-3.5 w-3.5" />
-              </Link>
+              <Magnet padding={80} strength={10}>
+                <Link
+                  to="/products"
+                  className="inline-flex items-center gap-2 rounded-lg bg-[#4E6E2A] hover:bg-[#3F5A21] px-5 py-2.5 text-xs font-semibold text-white transition-colors"
+                >
+                  <span>Browse All 10 Categories</span>
+                  <ArrowRight className="h-3.5 w-3.5" />
+                </Link>
+              </Magnet>
             </div>
           </SectionReveal>
 
           <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-5">
             {PRODUCTS.map((prod, idx) => (
-              <SectionReveal key={prod.slug} delay={(idx % 5) * 0.04}>
-                <div className="group flex h-full flex-col overflow-hidden rounded-[26px] glass-frosted p-2 hover:bg-white/85 transition-all duration-300 hover:-translate-y-1">
+              <SectionReveal key={prod.slug} delay={(idx % 5) * 0.07}>
+                <div className="group flex h-full flex-col overflow-hidden rounded-2xl tpl-card tpl-card-hover">
                   <Link
                     to={`/products/${prod.slug}`}
-                    className="relative h-44 overflow-hidden rounded-[20px] bg-[#EFE7DC]"
+                    className="relative h-40 overflow-hidden bg-[#EAEFD9]"
                   >
                     <img
                       src={prod.images[0]}
                       alt={prod.name}
                       loading="lazy"
-                      className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-108"
+                      className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
                     />
-                    <span className="absolute left-3 top-3 rounded-full bg-white/88 backdrop-blur-md px-2.5 py-0.5 font-mono-label text-[9px] text-[#2B211A]">
+                    <span className="absolute left-2.5 top-2.5 rounded-full bg-white/95 px-2.5 py-0.5 text-[10px] font-semibold text-[#4E6E2A] shadow-xs">
                       {prod.category}
                     </span>
                   </Link>
-                  <div className="flex flex-1 flex-col justify-between p-3.5">
+                  <div className="flex flex-1 flex-col justify-between p-4">
                     <div>
                       <Link to={`/products/${prod.slug}`}>
-                        <h3 className="font-editorial text-xl font-semibold text-[#2B211A] group-hover:text-[#3F5E47]">
+                        <h3 className="text-sm sm:text-base font-bold text-[#182919] group-hover:text-[#4E6E2A] transition-colors">
                           {prod.name}
                         </h3>
                       </Link>
-                      <p className="mt-1.5 text-xs leading-relaxed text-[#5A493C] line-clamp-3">
+                      <p className="mt-1.5 text-xs leading-relaxed text-[#526052] line-clamp-3">
                         {prod.shortDesc}
                       </p>
                     </div>
-                    <div className="mt-4 pt-3 border-t border-[#2B211A]/10 flex items-center justify-between gap-2">
+                    <div className="mt-4 pt-3 border-t border-[#E4EBE0] flex items-center justify-between gap-2">
                       <button
                         type="button"
                         onClick={() => onOpenQuote(undefined, prod.name)}
-                        className="inline-flex items-center gap-1.5 rounded-full bg-[#3F5E47] hover:bg-[#2B211A] px-3.5 py-1.5 text-[11px] font-semibold text-[#FAF6F0] transition-colors cursor-pointer"
+                        className="rounded-lg bg-[#4E6E2A] hover:bg-[#1D3C20] px-3 py-1.5 text-[11px] font-semibold text-white transition-colors cursor-pointer"
                       >
-                        <span>Enquire Now</span>
+                        Enquire Now
                       </button>
                       <Link
                         to={`/products/${prod.slug}`}
-                        className="text-[11px] font-semibold text-[#5A493C] hover:text-[#3F5E47]"
+                        className="text-[11px] font-bold text-[#4E6E2A] hover:text-[#1D3C20]"
                       >
                         Details &rarr;
                       </Link>
@@ -478,34 +531,32 @@ export function HomePage({ onOpenQuote }: HomePageProps) {
         </div>
       </section>
 
-      {/* Section 8 – Our Process */}
-      <section className="relative py-16 sm:py-20">
-        <div className="mx-auto max-w-[1280px] px-4 sm:px-8">
-          <SectionReveal className="text-center max-w-2xl mx-auto mb-14">
-            <span className="font-mono-label text-[11px] text-[#3F5E47]">
-              How We Work
-            </span>
-            <h2 className="font-editorial mt-2 text-4xl sm:text-5xl font-semibold text-[#2B211A]">
-              Our Four-Step{" "}
-              <span className="text-[#3F5E47] italic font-medium">Process</span>
+      {/* Section 7 – Four-Step Process */}
+      <section className="bg-white py-16 sm:py-20">
+        <div className="mx-auto max-w-[1240px] px-4 sm:px-6">
+          <SectionReveal className="text-center max-w-2xl mx-auto mb-12">
+            <p className="inline-flex items-center gap-1.5 text-sm font-semibold italic text-[#4E6E2A]">
+              <Leaf className="h-4 w-4" />
+              <span>How We Work</span>
+            </p>
+            <h2 className="mt-1.5 text-3xl sm:text-4xl font-extrabold text-[#182919]">
+              Our Four-Step Process
             </h2>
           </SectionReveal>
 
           <div className="relative grid gap-6 md:grid-cols-4">
             <div
               aria-hidden="true"
-              className="hidden md:block absolute top-11 left-[12%] right-[12%] h-[1px] bg-gradient-to-r from-[#3F5E47]/15 via-[#3F5E47]/45 to-[#3F5E47]/15"
+              className="hidden md:block absolute top-10 left-[12%] right-[12%] h-[2px] bg-[#E4EBE0]"
             />
             {COMPANY.process.map((step, idx) => (
-              <SectionReveal key={step.step} delay={idx * 0.08}>
-                <div className="relative rounded-[28px] glass-frosted p-6 text-left h-full hover:bg-white/85 transition-colors">
-                  <div className="mb-5 inline-flex h-12 w-12 items-center justify-center rounded-full bg-[#3F5E47] font-mono text-sm font-semibold text-[#FAF6F0] ring-4 ring-[#FAF6F0]">
+              <SectionReveal key={step.step} delay={idx * 0.1}>
+                <div className="relative h-full rounded-2xl tpl-card p-6 text-left">
+                  <div className="mb-4 inline-flex h-11 w-11 items-center justify-center rounded-xl bg-[#1D3C20] text-sm font-bold text-white ring-4 ring-white">
                     {step.step}
                   </div>
-                  <h3 className="font-editorial text-2xl font-semibold text-[#2B211A]">
-                    {step.title}
-                  </h3>
-                  <p className="mt-2 text-sm leading-relaxed text-[#5A493C]">
+                  <h3 className="text-lg font-bold text-[#182919]">{step.title}</h3>
+                  <p className="mt-2 text-xs sm:text-[13px] leading-relaxed text-[#526052]">
                     {step.description}
                   </p>
                 </div>
@@ -515,76 +566,107 @@ export function HomePage({ onOpenQuote }: HomePageProps) {
         </div>
       </section>
 
-      {/* Section 9 – Our Team */}
-      <section className="relative py-16 sm:py-24">
-        <div className="mx-auto max-w-[1280px] px-4 sm:px-8">
-          <SectionReveal className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+      {/* Section 8 – Leadership Team */}
+      <section className="bg-[#F7F9F3] py-16 sm:py-22 border-y border-[#E4EBE0]">
+        <div className="mx-auto max-w-[1240px] px-4 sm:px-6">
+          <SectionReveal className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
             <div>
-              <span className="font-mono-label text-[11px] text-[#3F5E47]">
-                Leadership &amp; Horticulture Specialists
-              </span>
-              <h2 className="font-editorial mt-2 text-4xl sm:text-5xl font-semibold text-[#2B211A]">
-                Meet Our{" "}
-                <span className="text-[#3F5E47] italic font-medium">Team</span>
+              <p className="inline-flex items-center gap-1.5 text-sm font-semibold italic text-[#4E6E2A]">
+                <Leaf className="h-4 w-4" />
+                <span>Leadership &amp; Specialists</span>
+              </p>
+              <h2 className="mt-1.5 text-3xl sm:text-4xl font-extrabold text-[#182919]">
+                Meet Our Team
               </h2>
             </div>
             <Link
               to="/team"
-              className="inline-flex items-center gap-2 rounded-full border border-[#2B211A]/15 bg-white/75 px-5 py-2.5 text-xs font-mono-label text-[#2B211A] hover:bg-white transition-colors w-max"
+              className="inline-flex items-center gap-2 rounded-lg border border-[#D4DFCA] bg-white hover:bg-[#EAEFD9] px-5 py-2.5 text-xs font-semibold text-[#182919] transition-colors w-max"
             >
               <span>View Full Management &amp; Technical Team</span>
-              <ArrowRight className="h-3.5 w-3.5" />
+              <ArrowRight className="h-3.5 w-3.5 text-[#4E6E2A]" />
             </Link>
           </SectionReveal>
 
           <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {homeTeam.map((member, idx) => (
-              <SectionReveal key={member.name} delay={idx * 0.06}>
-                <div className="group overflow-hidden rounded-[28px] glass-frosted p-2.5 hover:bg-white/85 transition-all duration-300 hover:-translate-y-1">
-                  <div className="relative h-72 overflow-hidden rounded-[22px] bg-[#EFE7DC]">
+              <motion.div
+                key={member.name}
+                initial={{ opacity: 0, y: 34, scale: 0.94 }}
+                whileInView={{ opacity: 1, y: 0, scale: 1 }}
+                viewport={{ once: true, margin: "40px", amount: 0.1 }}
+                transition={{
+                  duration: 0.65,
+                  delay: idx * 0.1,
+                  ease: [0.22, 1, 0.36, 1],
+                }}
+                whileHover={{ y: -8, scale: 1.02 }}
+              >
+                <Link
+                  to="/team"
+                  className="group relative block h-full overflow-hidden rounded-2xl tpl-card shadow-[0_10px_28px_rgba(24,41,25,0.06)] transition-shadow duration-300 hover:border-[#B4C791] hover:shadow-[0_22px_46px_rgba(24,41,25,0.14)]"
+                >
+                  <div className="relative h-64 overflow-hidden bg-[#EAEFD9]">
                     <img
                       src={member.image}
                       alt={`${member.name} — ${member.role}`}
                       loading="lazy"
-                      className="h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-105"
+                      className="h-full w-full object-cover object-top transition-transform duration-700 ease-out group-hover:scale-108"
                     />
+                    <div
+                      aria-hidden="true"
+                      className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#182919]/55 via-transparent to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100"
+                    />
+                    <span className="absolute right-3 top-3 rounded-full bg-white/95 px-2.5 py-0.5 text-[10px] font-bold text-[#4E6E2A] shadow-xs opacity-0 -translate-y-1 transition-all duration-300 group-hover:opacity-100 group-hover:translate-y-0">
+                      0{idx + 1}
+                    </span>
+                    <span className="absolute left-3 bottom-3 inline-flex items-center gap-1 rounded-full bg-[#1D3C20]/90 px-3 py-1 text-[10.5px] font-semibold text-white opacity-0 translate-y-2 transition-all duration-300 group-hover:opacity-100 group-hover:translate-y-0">
+                      <span>View Profile</span>
+                      <ArrowRight className="h-3 w-3" />
+                    </span>
                   </div>
-                  <div className="p-4">
-                    <span className="font-mono-label text-[10px] text-[#3F5E47]">
+
+                  <div className="relative p-5">
+                    <span className="inline-block rounded-full bg-[#E7EFE0] px-2.5 py-0.5 text-[11px] font-semibold text-[#4E6E2A] transition-colors duration-300 group-hover:bg-[#4E6E2A] group-hover:text-white">
                       {member.qualification}
                     </span>
-                    <h3 className="font-editorial mt-1 text-2xl font-semibold text-[#2B211A]">
+                    <h3 className="mt-2 text-lg font-bold text-[#182919] transition-colors duration-200 group-hover:text-[#4E6E2A]">
                       {member.name}
                     </h3>
-                    <p className="mt-1 text-xs text-[#5A493C]">{member.role}</p>
+                    <p className="mt-0.5 text-xs text-[#526052]">{member.role}</p>
+
+                    <span
+                      aria-hidden="true"
+                      className="absolute inset-x-0 bottom-0 h-[3px] origin-left scale-x-0 bg-[#4E6E2A] transition-transform duration-300 ease-out group-hover:scale-x-100"
+                    />
                   </div>
-                </div>
-              </SectionReveal>
+                </Link>
+              </motion.div>
             ))}
           </div>
         </div>
       </section>
 
-      {/* Section 10 – Customer Testimonials */}
-      <section className="relative py-16 sm:py-20">
-        <div className="mx-auto max-w-[1280px] px-4 sm:px-8">
-          <SectionReveal className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+      {/* Section 9 – Testimonials */}
+      <section className="bg-white py-16 sm:py-20">
+        <div className="mx-auto max-w-[1240px] px-4 sm:px-6">
+          <SectionReveal className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
             <div>
-              <span className="font-mono-label text-[11px] text-[#3F5E47]">
-                Client Feedback
-              </span>
-              <h2 className="font-editorial mt-2 text-4xl sm:text-5xl font-semibold text-[#2B211A]">
-                What Our Clients{" "}
-                <span className="text-[#3F5E47] italic font-medium">Say</span>
+              <p className="inline-flex items-center gap-1.5 text-sm font-semibold italic text-[#4E6E2A]">
+                <Leaf className="h-4 w-4" />
+                <span>Client Feedback</span>
+              </p>
+              <h2 className="mt-1.5 text-3xl sm:text-4xl font-extrabold text-[#182919]">
+                What Our Clients Say
               </h2>
             </div>
-            <p className="max-w-md text-xs sm:text-sm text-[#5A493C]">
-              Genuine client testimonials shared on{" "}
+            <p className="max-w-md text-xs sm:text-sm text-[#526052]">
+              Verified client testimonials from{" "}
               <a
                 href={COMPANY.officialWebsite}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="underline decoration-[#3F5E47]/50 hover:text-[#3F5E47]"
+                className="font-semibold text-[#4E6E2A] underline decoration-[#4E6E2A]/40"
               >
                 unigrowlandscapes.com
               </a>{" "}
@@ -595,23 +677,23 @@ export function HomePage({ onOpenQuote }: HomePageProps) {
 
           <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
             {TESTIMONIALS.map((item, idx) => (
-              <SectionReveal key={item.headline + idx} delay={idx * 0.06}>
-                <div className="flex h-full flex-col justify-between rounded-[28px] glass-frosted p-6">
+              <SectionReveal key={item.headline + idx} delay={idx * 0.08}>
+                <div className="flex h-full flex-col justify-between rounded-2xl tpl-card p-6">
                   <div>
                     <div className="flex items-center justify-between gap-2 mb-4">
-                      <span className="rounded-full bg-[#E2E9DE] px-3 py-1 font-mono-label text-[9.5px] text-[#3F5E47]">
+                      <span className="rounded-full bg-[#E7EFE0] px-3 py-1 text-[11px] font-semibold text-[#4E6E2A]">
                         {item.focus}
                       </span>
-                      <HeartHandshake className="h-4 w-4 text-[#8B6B56]" />
+                      <HeartHandshake className="h-4 w-4 text-[#4E6E2A]" />
                     </div>
-                    <h3 className="font-editorial text-2xl font-semibold text-[#2B211A]">
+                    <h3 className="text-base font-bold text-[#182919]">
                       &ldquo;{item.headline}&rdquo;
                     </h3>
-                    <p className="mt-3 text-sm leading-relaxed text-[#5A493C]">
+                    <p className="mt-2.5 text-xs sm:text-[13px] leading-relaxed text-[#526052]">
                       {item.quote}
                     </p>
                   </div>
-                  <p className="mt-5 pt-4 border-t border-[#2B211A]/10 font-mono-label text-[10px] text-[#7D6D5F]">
+                  <p className="mt-5 pt-3 border-t border-[#E4EBE0] text-xs font-semibold text-[#6C786A]">
                     {item.attribution}
                   </p>
                 </div>
@@ -621,92 +703,92 @@ export function HomePage({ onOpenQuote }: HomePageProps) {
         </div>
       </section>
 
-      {/* Section 11 – Contact CTA */}
-      <section className="relative py-12 sm:py-16">
-        <div className="mx-auto max-w-[1280px] px-4 sm:px-8">
-          <SectionReveal>
-            <div className="relative overflow-hidden rounded-[36px] glass-champagne p-8 sm:p-12 lg:p-14">
-              <div className="grid gap-8 lg:grid-cols-12 items-center">
-                <div className="lg:col-span-7 space-y-4">
-                  <span className="font-mono-label text-[11px] text-[#3F5E47]">
-                    Start Your Green Project
-                  </span>
-                  <h2 className="font-editorial text-4xl sm:text-5xl font-semibold leading-tight text-[#2B211A]">
-                    Let&apos;s Create Something{" "}
-                    <span className="text-[#3F5E47] italic font-medium">
-                      Beautiful Together.
-                    </span>
-                  </h2>
-                  <p className="text-sm sm:text-base text-[#5A493C] max-w-xl leading-relaxed">
-                    Have a landscaping project in mind? Connect with our team and let us
-                    bring your outdoor vision to life.
-                  </p>
-                  <div className="pt-2 flex flex-wrap gap-3.5">
+      {/* Section 10 – Consultation Callout */}
+      <section className="bg-[#F7F9F3] py-12 sm:py-16 border-t border-[#E4EBE0]">
+        <div className="mx-auto max-w-[1240px] px-4 sm:px-6">
+          <SectionReveal className="rounded-3xl tpl-sage-panel p-6 sm:p-10">
+            <div className="grid gap-8 lg:grid-cols-12 items-center">
+              <div className="lg:col-span-7 space-y-4">
+                <p className="inline-flex items-center gap-1.5 text-sm font-semibold italic text-[#4E6E2A]">
+                  <Leaf className="h-4 w-4" />
+                  <span>Start Your Green Project</span>
+                </p>
+                <h2 className="text-3xl sm:text-4xl font-extrabold leading-tight text-[#182919]">
+                  Let&apos;s Create Something Beautiful Together
+                </h2>
+                <p className="text-sm sm:text-base text-[#4E5B4E] max-w-xl leading-relaxed">
+                  Have a landscaping project or garden supply order in mind? Connect
+                  with our Coimbatore or Dharmapuri team today.
+                </p>
+                <div className="pt-2 flex flex-wrap gap-3">
+                  <Magnet padding={90} strength={10}>
                     <button
                       type="button"
                       onClick={() => onOpenQuote()}
-                      className="inline-flex items-center gap-2 rounded-full bg-[#3F5E47] hover:bg-[#2B211A] px-6 py-3.5 text-sm font-semibold text-[#FAF6F0] shadow-md transition-colors cursor-pointer"
+                      className="inline-flex items-center gap-2 rounded-lg bg-[#1D3C20] hover:bg-[#142B16] px-6 py-3 text-sm font-semibold text-white shadow-sm transition-colors cursor-pointer"
                     >
                       <span>Get a Free Consultation</span>
                       <ArrowRight className="h-4 w-4" />
                     </button>
-                    <Link
-                      to="/contact"
-                      className="inline-flex items-center gap-2 rounded-full border border-[#2B211A]/15 bg-white/80 hover:bg-white px-6 py-3.5 text-sm font-medium text-[#2B211A] transition-colors"
-                    >
-                      <span>Contact Us</span>
-                    </Link>
+                  </Magnet>
+                  <Link
+                    to="/contact"
+                    className="inline-flex items-center gap-2 rounded-lg border border-[#CEDBBF] bg-white hover:bg-[#F5F7F0] px-6 py-3 text-sm font-semibold text-[#182919] transition-colors"
+                  >
+                    <span>Contact Us</span>
+                  </Link>
+                  <Magnet padding={90} strength={10}>
                     <a
                       href={buildWhatsAppUrl(
                         "Hello Unigrow Team, I'd like to schedule a landscaping consultation."
                       )}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-2 rounded-full border border-[#3F5E47]/30 bg-[#E2E9DE]/80 px-5 py-3.5 text-sm font-medium text-[#3F5E47] hover:bg-[#3F5E47] hover:text-[#FAF6F0] transition-colors"
+                      className="inline-flex items-center gap-2 rounded-lg bg-[#4E6E2A] hover:bg-[#3F5A21] px-5 py-3 text-sm font-semibold text-white transition-colors"
                     >
                       <MessageCircle className="h-4 w-4" />
                       <span>WhatsApp Us</span>
                     </a>
-                  </div>
+                  </Magnet>
                 </div>
+              </div>
 
-                <div className="lg:col-span-5 grid grid-cols-2 gap-3.5">
-                  <div className="rounded-2xl glass-frosted bg-white/75 p-4">
-                    <p className="font-mono-label text-[9.5px] text-[#3F5E47]">
-                      Coimbatore Showroom
-                    </p>
-                    <p className="mt-1.5 text-xs text-[#5A493C] leading-relaxed">
-                      Vadavalli, Coimbatore – 641041
-                    </p>
-                    <a
-                      href="tel:+916380887349"
-                      className="mt-2 inline-flex items-center gap-1 text-xs font-semibold text-[#2B211A]"
-                    >
-                      <Phone className="h-3 w-3 text-[#3F5E47]" /> +91 6380887349
-                    </a>
-                  </div>
-                  <div className="rounded-2xl glass-frosted bg-white/75 p-4">
-                    <p className="font-mono-label text-[9.5px] text-[#3F5E47]">
-                      Dharmapuri Office
-                    </p>
-                    <p className="mt-1.5 text-xs text-[#5A493C] leading-relaxed">
-                      A. Jetty Halli Post, Dharmapuri – 636807
-                    </p>
-                    <a
-                      href="tel:+917904883484"
-                      className="mt-2 inline-flex items-center gap-1 text-xs font-semibold text-[#2B211A]"
-                    >
-                      <Phone className="h-3 w-3 text-[#3F5E47]" /> +91 7904883484
-                    </a>
-                  </div>
-                  <div className="col-span-2 overflow-hidden rounded-2xl border border-white/80 bg-white/60 p-1.5 h-36">
-                    <img
-                      src="/assets/images/projects/water-bodies.jpg"
-                      alt="Unigrow Waterfall and Pond Installation"
-                      loading="lazy"
-                      className="h-full w-full rounded-xl object-cover"
-                    />
-                  </div>
+              <div className="lg:col-span-5 grid grid-cols-2 gap-3.5">
+                <div className="rounded-2xl bg-white border border-[#DCE5CA] p-4 shadow-xs">
+                  <p className="text-[11px] font-bold uppercase tracking-wider text-[#4E6E2A]">
+                    Coimbatore Showroom
+                  </p>
+                  <p className="mt-1.5 text-xs text-[#526052] leading-relaxed">
+                    Vadavalli, Coimbatore – 641041
+                  </p>
+                  <a
+                    href="tel:+916380887349"
+                    className="mt-2 inline-flex items-center gap-1 text-xs font-bold text-[#182919] hover:text-[#4E6E2A]"
+                  >
+                    <Phone className="h-3 w-3 text-[#4E6E2A]" /> +91 6380887349
+                  </a>
+                </div>
+                <div className="rounded-2xl bg-white border border-[#DCE5CA] p-4 shadow-xs">
+                  <p className="text-[11px] font-bold uppercase tracking-wider text-[#4E6E2A]">
+                    Dharmapuri Office
+                  </p>
+                  <p className="mt-1.5 text-xs text-[#526052] leading-relaxed">
+                    A. Jetty Halli Post, Dharmapuri – 636807
+                  </p>
+                  <a
+                    href="tel:+917904883484"
+                    className="mt-2 inline-flex items-center gap-1 text-xs font-bold text-[#182919] hover:text-[#4E6E2A]"
+                  >
+                    <Phone className="h-3 w-3 text-[#4E6E2A]" /> +91 7904883484
+                  </a>
+                </div>
+                <div className="col-span-2 overflow-hidden rounded-2xl border-2 border-white shadow-sm h-36">
+                  <img
+                    src="/assets/images/projects/water-bodies.jpg"
+                    alt="Unigrow Waterfall and Pond Installation"
+                    loading="lazy"
+                    className="h-full w-full object-cover"
+                  />
                 </div>
               </div>
             </div>

@@ -111,24 +111,23 @@ export function EnquiryForm({
   }
 
   const inputCls =
-    "w-full rounded-2xl border border-[#2B211A]/12 bg-white/80 px-4 py-2.5 text-sm text-[#2B211A] placeholder-[#7D6D5F]/75 focus:border-[#3F5E47] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#3F5E47]/15 transition-all";
-  const labelCls =
-    "block text-[11px] font-semibold uppercase tracking-wider text-[#5A493C] mb-1.5";
+    "w-full rounded-xl border border-[#DCE5D5] bg-[#F9FBF7] px-4 py-2.5 text-sm text-[#182919] placeholder-[#7A8778] focus:border-[#4E6E2A] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#4E6E2A]/15 transition-all";
+  const labelCls = "block text-xs font-semibold text-[#3B493B] mb-1.5";
 
   return (
     <form onSubmit={handleSubmit} noValidate className="space-y-4">
       {successInfo && (
         <div
           role="status"
-          className="rounded-2xl border border-[#3F5E47]/30 bg-[#E2E9DE]/80 p-4 text-sm text-[#2B211A]"
+          className="rounded-xl border border-[#4E6E2A]/30 bg-[#E7EFE0] p-4 text-sm text-[#182919]"
         >
           <div className="flex items-start gap-3">
-            <CheckCircle2 className="h-5 w-5 text-[#3F5E47] shrink-0 mt-0.5" />
+            <CheckCircle2 className="h-5 w-5 text-[#4E6E2A] shrink-0 mt-0.5" />
             <div>
-              <p className="font-semibold text-[#3F5E47]">
+              <p className="font-semibold text-[#1D3C20]">
                 Enquiry Confirmed — Reference {successInfo.id}
               </p>
-              <p className="mt-1 text-[#5A493C]">{successInfo.message}</p>
+              <p className="mt-1 text-[#4E5B4E]">{successInfo.message}</p>
             </div>
           </div>
         </div>
@@ -137,10 +136,10 @@ export function EnquiryForm({
       {errorBanner && (
         <div
           role="alert"
-          className="rounded-2xl border border-[#8B6B56]/40 bg-[#F4E6DD] p-3.5 text-sm text-[#2B211A]"
+          className="rounded-xl border border-[#D9826C]/40 bg-[#FDF2EE] p-3.5 text-sm text-[#182919]"
         >
           <div className="flex items-start gap-2.5">
-            <AlertCircle className="h-5 w-5 text-[#8B4C3B] shrink-0 mt-0.5" />
+            <AlertCircle className="h-5 w-5 text-[#B44C34] shrink-0 mt-0.5" />
             <span>{errorBanner}</span>
           </div>
         </div>
@@ -158,7 +157,7 @@ export function EnquiryForm({
             required
           />
           {fieldErrors.fullName && (
-            <p className="mt-1 text-xs text-[#8B4C3B]">{fieldErrors.fullName}</p>
+            <p className="mt-1 text-xs text-[#B44C34]">{fieldErrors.fullName}</p>
           )}
         </div>
 
@@ -173,7 +172,7 @@ export function EnquiryForm({
             required
           />
           {fieldErrors.email && (
-            <p className="mt-1 text-xs text-[#8B4C3B]">{fieldErrors.email}</p>
+            <p className="mt-1 text-xs text-[#B44C34]">{fieldErrors.email}</p>
           )}
         </div>
 
@@ -188,7 +187,7 @@ export function EnquiryForm({
             required
           />
           {fieldErrors.phone && (
-            <p className="mt-1 text-xs text-[#8B4C3B]">{fieldErrors.phone}</p>
+            <p className="mt-1 text-xs text-[#B44C34]">{fieldErrors.phone}</p>
           )}
         </div>
 
@@ -203,7 +202,7 @@ export function EnquiryForm({
             required
           />
           {fieldErrors.location && (
-            <p className="mt-1 text-xs text-[#8B4C3B]">{fieldErrors.location}</p>
+            <p className="mt-1 text-xs text-[#B44C34]">{fieldErrors.location}</p>
           )}
         </div>
 
@@ -234,7 +233,7 @@ export function EnquiryForm({
             </option>
           </select>
           {fieldErrors.serviceRequired && (
-            <p className="mt-1 text-xs text-[#8B4C3B]">{fieldErrors.serviceRequired}</p>
+            <p className="mt-1 text-xs text-[#B44C34]">{fieldErrors.serviceRequired}</p>
           )}
         </div>
 
@@ -277,7 +276,7 @@ export function EnquiryForm({
           required
         />
         {fieldErrors.message && (
-          <p className="mt-1 text-xs text-[#8B4C3B]">{fieldErrors.message}</p>
+          <p className="mt-1 text-xs text-[#B44C34]">{fieldErrors.message}</p>
         )}
       </div>
 
@@ -285,7 +284,7 @@ export function EnquiryForm({
         <button
           type="submit"
           disabled={submitting}
-          className="inline-flex items-center gap-2 rounded-full bg-[#3F5E47] hover:bg-[#2B211A] disabled:opacity-60 px-6 py-3 text-sm font-semibold text-[#FAF6F0] shadow-md transition-all cursor-pointer"
+          className="inline-flex items-center gap-2 rounded-lg bg-[#4E6E2A] hover:bg-[#1D3C20] disabled:opacity-60 px-6 py-3 text-sm font-semibold text-white shadow-sm transition-colors cursor-pointer"
         >
           <Send className="h-4 w-4" />
           <span>{submitting ? "Submitting Enquiry..." : "Submit Enquiry"}</span>
@@ -301,15 +300,15 @@ export function EnquiryForm({
           )}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex items-center gap-2 rounded-full border border-[#2B211A]/15 bg-white/80 hover:bg-white px-5 py-3 text-sm font-medium text-[#2B211A] transition-colors"
+          className="inline-flex items-center gap-2 rounded-lg border border-[#DCE5D5] bg-white hover:bg-[#F5F7F0] px-5 py-3 text-sm font-medium text-[#182919] transition-colors"
         >
-          <MessageCircle className="h-4 w-4 text-[#3F5E47]" />
+          <MessageCircle className="h-4 w-4 text-[#4E6E2A]" />
           <span>WhatsApp Us</span>
         </a>
 
         <a
           href={`tel:${COMPANY.phones[0].replace(/\s+/g, "")}`}
-          className="inline-flex items-center gap-1.5 text-xs font-medium text-[#5A493C] hover:text-[#3F5E47] px-2 py-2 transition-colors"
+          className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#526052] hover:text-[#4E6E2A] px-2 py-2 transition-colors"
         >
           <Phone className="h-3.5 w-3.5" />
           <span>{COMPANY.phones[0]}</span>

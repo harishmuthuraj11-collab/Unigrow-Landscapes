@@ -1,9 +1,27 @@
 import { FormEvent, useState } from "react";
 import { Link } from "react-router-dom";
-import { Mail, Phone, MapPin, ArrowRight, CheckCircle2 } from "lucide-react";
-import { COMPANY, buildWhatsAppUrl } from "../data/company";
+import {
+  Mail,
+  Phone,
+  MapPin,
+  Send,
+  CheckCircle2,
+  Facebook,
+  Instagram,
+  Linkedin,
+  Twitter,
+  Youtube,
+} from "lucide-react";
+import { COMPANY } from "../data/company";
 import { SERVICES } from "../data/services";
-import { PRODUCT_CATEGORIES } from "../data/products";
+
+const FOOTER_SOCIALS = [
+  { name: "Instagram", Icon: Instagram },
+  { name: "Facebook", Icon: Facebook },
+  { name: "YouTube", Icon: Youtube },
+  { name: "Twitter", Icon: Twitter },
+  { name: "LinkedIn", Icon: Linkedin },
+];
 
 export function Footer() {
   const [email, setEmail] = useState("");
@@ -39,208 +57,273 @@ export function Footer() {
   }
 
   return (
-    <footer className="relative mt-8 px-4 sm:px-8 pb-8 pt-6">
-      <div className="mx-auto max-w-[1280px] rounded-[32px] glass-champagne px-6 sm:px-10 pt-12 pb-8 text-[#2B211A]">
-        <div className="grid gap-10 lg:grid-cols-12">
-          {/* Brand Column */}
-          <div className="lg:col-span-4 space-y-5">
-            <Link to="/" className="inline-flex items-center gap-3.5">
-              <span className="h-14 w-14 rounded-full bg-white p-0.5 ring-1 ring-[#2B211A]/10 shadow-sm shrink-0">
-                <img
-                  src={COMPANY.logoUrl}
-                  alt="Unigrow Garden Shop & Landscapes Logo"
-                  className="h-full w-full rounded-full object-contain"
-                />
-              </span>
-              <div>
-                <p className="font-editorial text-2xl font-semibold tracking-wide text-[#2B211A]">
-                  UNIGROW
-                </p>
-                <p className="text-xs tracking-[0.14em] uppercase text-[#7D6D5F]">
-                  Garden Shop &amp; Landscapes
-                </p>
-              </div>
-            </Link>
+    <div className="mt-auto">
+      {/* Olive-Green Newsletter Strip */}
+      <section className="bg-white px-4 py-8 sm:px-6">
+        <div className="relative mx-auto max-w-[1240px] overflow-hidden rounded-2xl bg-[#4E6E2A] px-6 py-7 text-white shadow-[0_14px_34px_rgba(29,60,32,0.16)] sm:px-10 sm:py-8">
+          {/* Subtle Decorative Leaf Line Art */}
+          <svg
+            aria-hidden="true"
+            viewBox="0 0 120 120"
+            className="pointer-events-none absolute -left-4 bottom-0 h-28 w-28 text-white/15"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="1.5"
+          >
+            <path d="M22 110C30 76 52 46 88 24" />
+            <path d="M35 84C20 75 18 58 28 45C42 52 46 68 35 84Z" />
+            <path d="M56 58C44 45 45 28 58 18C70 28 70 46 56 58Z" />
+            <path d="M62 72C78 65 94 70 100 84C86 92 70 86 62 72Z" />
+          </svg>
 
-            <p className="text-sm leading-relaxed text-[#5A493C] max-w-sm">
-              Founded in 2013 by Dr. P. Vimalanathan and part of{" "}
-              <span className="text-[#2B211A] font-medium">{COMPANY.parentCompany}</span>.
-              Transforming residential, commercial, and institutional spaces across Tamil
-              Nadu while exporting horticultural supplies worldwide.
-            </p>
-
-            {/* Newsletter */}
-            <div className="pt-2">
-              <p className="font-mono-label text-[10.5px] text-[#3F5E47] mb-2">
-                Seasonal Garden Notes
+          <div className="relative z-10 flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between">
+            <div className="lg:pl-10">
+              <h2 className="text-xl sm:text-2xl font-bold text-white">
+                Stay Updated with Gardening Tips &amp; Offers
+              </h2>
+              <p className="mt-1 text-xs sm:text-sm text-white/85">
+                Subscribe to our seasonal newsletter and never miss an update!
               </p>
-              <form onSubmit={handleSubscribe} className="flex gap-2 max-w-sm">
+            </div>
+
+            <div className="w-full max-w-md">
+              <form
+                onSubmit={handleSubscribe}
+                className="flex flex-col sm:flex-row overflow-hidden rounded-xl bg-white p-1 shadow-sm"
+              >
                 <input
                   type="email"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="Enter your email"
-                  aria-label="Email address for garden notes"
-                  className="flex-1 rounded-full border border-[#2B211A]/15 bg-white/80 px-4 py-2 text-xs text-[#2B211A] placeholder-[#7D6D5F] focus:border-[#3F5E47] focus:outline-none"
+                  aria-label="Email address for gardening tips and offers"
+                  className="flex-1 bg-transparent px-4 py-2.5 text-sm text-[#182919] placeholder-[#7A8778] focus:outline-none"
                 />
                 <button
                   type="submit"
                   disabled={loading}
-                  className="inline-flex items-center gap-1 rounded-full bg-[#3F5E47] hover:bg-[#2B211A] px-4 py-2 text-xs font-semibold text-[#FAF6F0] transition-colors cursor-pointer"
+                  className="inline-flex items-center justify-center gap-2 rounded-lg bg-[#1D3C20] hover:bg-[#142B16] px-5 py-2.5 text-xs sm:text-sm font-semibold text-white transition-colors cursor-pointer shrink-0"
                 >
-                  <span>{loading ? "..." : "Join"}</span>
-                  <ArrowRight className="h-3.5 w-3.5" />
+                  <span>{loading ? "Joining..." : "Subscribe"}</span>
+                  <Send className="h-3.5 w-3.5" />
                 </button>
               </form>
               {status && (
                 <p
                   className={`mt-2 flex items-center gap-1.5 text-xs ${
-                    status.ok ? "text-[#3F5E47]" : "text-[#8B4C3B]"
+                    status.ok ? "text-white" : "text-[#FDE8DF]"
                   }`}
                 >
-                  {status.ok && <CheckCircle2 className="h-3.5 w-3.5" />}
+                  {status.ok && <CheckCircle2 className="h-3.5 w-3.5 shrink-0" />}
                   <span>{status.text}</span>
                 </p>
               )}
             </div>
           </div>
-
-          {/* Quick Navigation */}
-          <div className="sm:col-span-6 lg:col-span-2 space-y-3">
-            <h3 className="font-mono-label text-[11px] text-[#7D6D5F]">Navigation</h3>
-            <ul className="space-y-2 text-sm text-[#5A493C]">
-              {[
-                { label: "Home", to: "/" },
-                { label: "About Us", to: "/about" },
-                { label: "Our Services", to: "/services" },
-                { label: "Products Catalogue", to: "/products" },
-                { label: "Projects Gallery", to: "/projects" },
-                { label: "Our Team", to: "/team" },
-                { label: "Knowledge Centre", to: "/blog" },
-                { label: "Contact Us", to: "/contact" },
-              ].map((item) => (
-                <li key={item.to}>
-                  <Link
-                    to={item.to}
-                    className="hover:text-[#3F5E47] transition-colors"
-                  >
-                    {item.label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          {/* Services & Products */}
-          <div className="sm:col-span-6 lg:col-span-3 space-y-3">
-            <h3 className="font-mono-label text-[11px] text-[#7D6D5F]">
-              Services &amp; Products
-            </h3>
-            <ul className="space-y-2 text-sm text-[#5A493C]">
-              {SERVICES.map((s) => (
-                <li key={s.slug}>
-                  <Link
-                    to={`/services/${s.slug}`}
-                    className="hover:text-[#3F5E47] transition-colors"
-                  >
-                    {s.title}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-            <div className="pt-2 flex flex-wrap gap-1.5">
-              {PRODUCT_CATEGORIES.filter((c) => c !== "All")
-                .slice(0, 6)
-                .map((cat) => (
-                  <Link
-                    key={cat}
-                    to={`/products?category=${encodeURIComponent(cat)}`}
-                    className="rounded-full border border-[#2B211A]/12 bg-white/65 px-2.5 py-0.5 text-[11px] text-[#5A493C] hover:border-[#3F5E47]/40 hover:text-[#3F5E47]"
-                  >
-                    {cat}
-                  </Link>
-                ))}
-            </div>
-          </div>
-
-          {/* Offices & Direct Contact */}
-          <div className="lg:col-span-3 space-y-4">
-            <h3 className="font-mono-label text-[11px] text-[#7D6D5F]">
-              Offices &amp; Contact
-            </h3>
-            <div className="space-y-3 text-xs leading-relaxed text-[#5A493C]">
-              <div className="flex items-start gap-2.5">
-                <MapPin className="h-4 w-4 text-[#3F5E47] shrink-0 mt-0.5" />
-                <div>
-                  <p className="font-semibold text-[#2B211A]">Coimbatore Office</p>
-                  <p>{COMPANY.offices[0].address}</p>
-                </div>
-              </div>
-              <div className="flex items-start gap-2.5">
-                <MapPin className="h-4 w-4 text-[#3F5E47] shrink-0 mt-0.5" />
-                <div>
-                  <p className="font-semibold text-[#2B211A]">Dharmapuri Office</p>
-                  <p>{COMPANY.offices[1].address}</p>
-                </div>
-              </div>
-              <div className="flex items-center gap-2.5 pt-1">
-                <Mail className="h-4 w-4 text-[#3F5E47] shrink-0" />
-                <a
-                  href={`mailto:${COMPANY.email}`}
-                  className="hover:text-[#3F5E47] transition-colors"
-                >
-                  {COMPANY.email}
-                </a>
-              </div>
-              <div className="flex items-start gap-2.5">
-                <Phone className="h-4 w-4 text-[#3F5E47] shrink-0 mt-0.5" />
-                <div className="flex flex-col gap-0.5">
-                  {COMPANY.phones.map((ph) => (
-                    <a
-                      key={ph}
-                      href={`tel:${ph.replace(/\s+/g, "")}`}
-                      className="hover:text-[#3F5E47] transition-colors"
-                    >
-                      {ph}
-                    </a>
-                  ))}
-                </div>
-              </div>
-              <div className="pt-1">
-                <a
-                  href={buildWhatsAppUrl("Hello Unigrow Team, I would like to discuss a garden or landscaping enquiry.")}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 rounded-full border border-[#3F5E47]/30 bg-white/75 px-3.5 py-1.5 text-xs font-medium text-[#3F5E47] hover:bg-[#3F5E47] hover:text-[#FAF6F0] transition-colors"
-                >
-                  WhatsApp Consultation Desk
-                </a>
-              </div>
-            </div>
-          </div>
         </div>
+      </section>
 
-        {/* Bottom Bar */}
-        <div className="mt-10 flex flex-col sm:flex-row items-center justify-between gap-4 border-t border-[#2B211A]/10 pt-6 text-xs text-[#7D6D5F]">
-          <p>
-            &copy; {new Date().getFullYear()} {COMPANY.name} ({COMPANY.parentCompany}). All
-            rights reserved.
-          </p>
-          <div className="flex items-center gap-5">
-            {COMPANY.socials.map((soc) => (
+      {/* Deep Forest Green Footer */}
+      <footer className="relative overflow-hidden bg-[#17331A] text-white">
+        {/* Subtle Decorative Leaf Line Art Bottom Right */}
+        <svg
+          aria-hidden="true"
+          viewBox="0 0 180 180"
+          className="pointer-events-none absolute -bottom-4 right-2 h-40 w-40 text-white/10"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="1.5"
+        >
+          <path d="M160 170C140 120 110 75 60 35" />
+          <path d="M132 132C150 118 158 96 146 78C128 88 122 112 132 132Z" />
+          <path d="M104 94C116 74 110 50 92 38C78 56 84 80 104 94Z" />
+          <path d="M98 118C74 114 54 126 48 146C68 154 90 140 98 118Z" />
+        </svg>
+
+        <div className="relative z-10 mx-auto max-w-[1240px] px-4 pt-12 pb-8 sm:px-6">
+          <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-12">
+            {/* Brand Column */}
+            <div className="lg:col-span-3 space-y-4">
+              <Link to="/" className="inline-flex items-center gap-3">
+                <span className="h-11 w-11 rounded-full bg-white p-0.5 shrink-0">
+                  <img
+                    src={COMPANY.logoUrl}
+                    alt="Unigrow Garden Shop & Landscapes Logo"
+                    className="h-full w-full rounded-full object-contain"
+                  />
+                </span>
+                <div className="leading-tight">
+                  <p className="text-lg font-extrabold tracking-tight text-white">
+                    Unigrow
+                  </p>
+                  <p className="text-[10px] font-semibold tracking-[0.2em] uppercase text-[#9DC183]">
+                    Landscapes
+                  </p>
+                </div>
+              </Link>
+
+              <p className="text-xs sm:text-[13px] leading-relaxed text-[#B9C9B6]">
+                Founded in 2013 by {COMPANY.founder} under {COMPANY.parentCompany}.
+                We cultivate healthier green spaces, sustainable landscapes, and
+                export-grade horticultural supplies.
+              </p>
+
+              <div className="flex items-center gap-2 pt-1">
+                {FOOTER_SOCIALS.map(({ name, Icon }) => {
+                  const match = COMPANY.socials.find((s) => s.name === name);
+                  return (
+                    <a
+                      key={name}
+                      href={match?.href || COMPANY.officialWebsite}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={name}
+                      className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-[#274B2A] text-[#D7E6D4] hover:bg-[#4E6E2A] hover:text-white transition-colors"
+                    >
+                      <Icon className="h-3.5 w-3.5" />
+                    </a>
+                  );
+                })}
+              </div>
+            </div>
+
+            {/* Quick Links */}
+            <div className="lg:col-span-2 space-y-3">
+              <h3 className="text-sm font-bold text-white">Quick Links</h3>
+              <ul className="space-y-2 text-xs sm:text-[13px] text-[#B9C9B6]">
+                {[
+                  { label: "Home", to: "/" },
+                  { label: "About Us", to: "/about" },
+                  { label: "Services", to: "/services" },
+                  { label: "Products", to: "/products" },
+                  { label: "Projects", to: "/projects" },
+                  { label: "Contact Us", to: "/contact" },
+                ].map((item) => (
+                  <li key={item.to}>
+                    <Link
+                      to={item.to}
+                      className="hover:text-white transition-colors"
+                    >
+                      {item.label}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            {/* Services */}
+            <div className="lg:col-span-3 space-y-3">
+              <h3 className="text-sm font-bold text-white">Services</h3>
+              <ul className="space-y-2 text-xs sm:text-[13px] text-[#B9C9B6]">
+                {SERVICES.map((s) => (
+                  <li key={s.slug}>
+                    <Link
+                      to={`/services/${s.slug}`}
+                      className="hover:text-white transition-colors"
+                    >
+                      {s.title}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            {/* Resources */}
+            <div className="lg:col-span-2 space-y-3">
+              <h3 className="text-sm font-bold text-white">Resources</h3>
+              <ul className="space-y-2 text-xs sm:text-[13px] text-[#B9C9B6]">
+                <li>
+                  <Link to="/blog" className="hover:text-white transition-colors">
+                    Gardening Guides
+                  </Link>
+                </li>
+                <li>
+                  <Link to="/team" className="hover:text-white transition-colors">
+                    Leadership &amp; Team
+                  </Link>
+                </li>
+                <li>
+                  <Link
+                    to="/products?category=Cocopeat"
+                    className="hover:text-white transition-colors"
+                  >
+                    Cocopeat Exports
+                  </Link>
+                </li>
+                <li>
+                  <Link
+                    to="/products?category=Bio%20Fertilizers"
+                    className="hover:text-white transition-colors"
+                  >
+                    Bio Fertilizers
+                  </Link>
+                </li>
+                <li>
+                  <Link
+                    to="/products?category=Live%20Plants"
+                    className="hover:text-white transition-colors"
+                  >
+                    Live Plants Library
+                  </Link>
+                </li>
+              </ul>
+            </div>
+
+            {/* Contact Us */}
+            <div className="lg:col-span-2 space-y-3">
+              <h3 className="text-sm font-bold text-white">Contact Us</h3>
+              <ul className="space-y-2.5 text-xs text-[#B9C9B6]">
+                <li className="flex items-start gap-2">
+                  <Phone className="h-3.5 w-3.5 text-[#9DC183] shrink-0 mt-0.5" />
+                  <div className="flex flex-col gap-0.5">
+                    {COMPANY.phones.map((ph) => (
+                      <a
+                        key={ph}
+                        href={`tel:${ph.replace(/\s+/g, "")}`}
+                        className="hover:text-white transition-colors"
+                      >
+                        {ph}
+                      </a>
+                    ))}
+                  </div>
+                </li>
+                <li className="flex items-start gap-2">
+                  <Mail className="h-3.5 w-3.5 text-[#9DC183] shrink-0 mt-0.5" />
+                  <a
+                    href={`mailto:${COMPANY.email}`}
+                    className="hover:text-white transition-colors break-all"
+                  >
+                    {COMPANY.email}
+                  </a>
+                </li>
+                <li className="flex items-start gap-2">
+                  <MapPin className="h-3.5 w-3.5 text-[#9DC183] shrink-0 mt-0.5" />
+                  <span>
+                    Vadavalli, Coimbatore &amp; Adhiyaman Kottai, Dharmapuri, Tamil Nadu
+                  </span>
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <div className="mt-10 flex flex-col sm:flex-row items-center justify-between gap-3 border-t border-white/10 pt-6 text-center sm:text-left text-xs text-[#9BB098]">
+            <p>
+              &copy; {new Date().getFullYear()} {COMPANY.name} ({COMPANY.parentCompany}). All rights reserved.
+            </p>
+            <p>
+              Crafted and powered by{" "}
               <a
-                key={soc.name}
-                href={soc.href}
+                href="https://shriprocraft.com/"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="hover:text-[#3F5E47] transition-colors"
+                className="font-semibold text-[#CDE0B4] hover:text-white underline decoration-[#CDE0B4]/40 transition-colors"
               >
-                {soc.name}
+                Shri Pro Craft
               </a>
-            ))}
+            </p>
           </div>
         </div>
-      </div>
-    </footer>
+      </footer>
+    </div>
   );
 }

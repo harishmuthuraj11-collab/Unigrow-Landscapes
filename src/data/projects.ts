@@ -42,7 +42,7 @@ export const PROJECTS: ProjectItem[] = [
     description:
       "Turnkey residential garden featuring a custom wooden pergola lounge, natural stepping-stone lawn pathway, palm avenue framing, and lush evergreen border hedges.",
     servicesProvided: ["Landscape Design", "Hardscape Pergola", "Lawn Turfing", "Architectural Lighting"],
-    image: "/assets/images/hero/cottage-garden-night.jpg",
+    image: "/assets/images/projects/proj-pergola-courtyard.jpg",
     featured: true,
   },
   {
@@ -53,7 +53,7 @@ export const PROJECTS: ProjectItem[] = [
     description:
       "Multi-layered stone-clad waterfall cascade with a curved boulder pond edge, concealed recirculation filtration, and tropical fern and peace-lily border planting.",
     servicesProvided: ["Fountain Installation", "Pond Waterproofing", "Tropical Planting"],
-    image: "/assets/images/projects/water-bodies.jpg",
+    image: "/assets/images/projects/proj-waterfall-pond.jpg",
     featured: true,
   },
   {
@@ -64,7 +64,7 @@ export const PROJECTS: ProjectItem[] = [
     description:
       "Irregular natural flagstone path bordered with dwarf mondo grass, mulched perennial beds, and a timber flowering trellis arch.",
     servicesProvided: ["Pathway Hardscaping", "Planting Bed Design", "Seasonal Color Borders"],
-    image: "/assets/images/hero/walkway-path.jpg",
+    image: "/assets/images/projects/proj-arbor-walkway.jpg",
     featured: true,
   },
   {
@@ -75,7 +75,7 @@ export const PROJECTS: ProjectItem[] = [
     description:
       "Multi-season ornamental shrub border combining golden foliage, flowering perennials, conical evergreens, and manicured lawn turf.",
     servicesProvided: ["Ornamental Planting", "Soil Conditioning", "Lawn Care"],
-    image: "/assets/images/hero/shrub-garden-01.jpg",
+    image: "/assets/images/projects/proj-shrub-border.jpg",
     featured: true,
   },
   {
@@ -86,7 +86,7 @@ export const PROJECTS: ProjectItem[] = [
     description:
       "Sculpted stacked-rock courtyard fountain with warm underwater LED accents and surrounding palm and ficus greenery.",
     servicesProvided: ["Custom Fountain Setup", "Submersible Lighting", "Surround Planting"],
-    image: "/assets/images/services/fountain-feature.jpg",
+    image: "/assets/images/projects/proj-stone-cascade.jpg",
     featured: true,
   },
   {
@@ -97,7 +97,7 @@ export const PROJECTS: ProjectItem[] = [
     description:
       "Zoned automated irrigation layout combining root-zone inline drip laterals and calibrated rotary sprinklers for uniform turf hydration with minimal water loss.",
     servicesProvided: ["Drip Irrigation", "Sprinkler Calibration", "Zone Automation"],
-    image: "/assets/images/services/irrigation-feature.jpg",
+    image: "/assets/images/projects/proj-sprinkler-network.jpg",
     featured: true,
   },
   {
@@ -108,7 +108,7 @@ export const PROJECTS: ProjectItem[] = [
     description:
       "Complete architectural 2D masterplan and 3D visual walkthrough allowing homeowners to preview hardscape geometry, pergola placement, and planting layers before site execution.",
     servicesProvided: ["2D Architectural Plan", "3D Rendering", "Site Renovation"],
-    image: "/assets/images/projects/plan-3d.jpg",
+    image: "/assets/images/projects/proj-backyard-layout.jpg",
     beforeImage: "/assets/images/projects/plan-2d.jpg",
     featured: true,
   },
@@ -120,7 +120,7 @@ export const PROJECTS: ProjectItem[] = [
     description:
       "Expansive manicured lawn framed with clipped ornamental shrubs, flowering beds, and shaded perimeter walkways maintained for year-round visual clarity.",
     servicesProvided: ["Institutional Lawn", "Hedge Shaping", "Annual Maintenance (AMC)"],
-    image: "/assets/images/hero/shrub-garden-02.jpg",
+    image: "/assets/images/projects/proj-formal-hedge.jpg",
   },
   {
     id: "mosaic-floral-pathway",
@@ -130,7 +130,7 @@ export const PROJECTS: ProjectItem[] = [
     description:
       "Artisanal inlaid stone walkway flanked by vibrant marigold beds, terracotta planter groupings, and compact container greenery.",
     servicesProvided: ["Terrace & Courtyard Design", "Planter Styling", "Seasonal Floriculture"],
-    image: "/assets/images/hero/about-story.jpg",
+    image: "/assets/images/projects/proj-garden-path.jpg",
   },
   {
     id: "commercial-lawn-grounds",
@@ -140,7 +140,7 @@ export const PROJECTS: ProjectItem[] = [
     description:
       "Clean perimeter greenways, structured planting beds, and scheduled mowing and fertilization keeping commercial grounds welcoming year-round.",
     servicesProvided: ["Commercial Landscaping", "Lawn Mowing", "Organic Fertilization"],
-    image: "/assets/images/projects/land-01.jpg",
+    image: "/assets/images/projects/proj-commercial-campus.jpg",
   },
   {
     id: "inline-drip-beds",
@@ -150,7 +150,7 @@ export const PROJECTS: ProjectItem[] = [
     description:
       "Precision inline drip lateral network engineered to nourish young trees and shrub beds directly at the root collar while cutting water evaporation.",
     servicesProvided: ["Inline Drip Setup", "Pressure Regulation", "Water Conservation"],
-    image: "/assets/images/projects/inline-drip.jpg",
+    image: "/assets/images/projects/proj-inline-drip.jpg",
   },
   {
     id: "residential-lawn-renovation",
@@ -160,6 +160,6 @@ export const PROJECTS: ProjectItem[] = [
     description:
       "Rejuvenated residential lawn incorporating fresh soil aeration, organic manure enrichment, structured planting beds, and pruned boundary hedges.",
     servicesProvided: ["Soil Reconditioning", "Planting Bed Rebuild", "Weed Control"],
-    image: "/assets/images/projects/planting-bed-01.jpg",
+    image: "/assets/images/projects/proj-lawn-revival.jpg",
   },
 ];

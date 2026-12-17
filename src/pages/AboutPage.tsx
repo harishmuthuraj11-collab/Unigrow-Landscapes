@@ -1,9 +1,11 @@
 import { Link } from "react-router-dom";
-import { ArrowRight, Globe2, Sprout, Target, Compass } from "lucide-react";
+import { ArrowRight, Globe2, Sprout, Target, Compass, Leaf } from "lucide-react";
 import { SectionReveal } from "../components/SectionReveal";
+import { FadeIn } from "../components/FadeIn";
+import { Magnet } from "../components/Magnet";
+import { AnimatedText } from "../components/AnimatedText";
 import { CountUpNumber } from "../components/CountUpNumber";
 import { COMPANY } from "../data/company";
-import { TEAM_MEMBERS } from "../data/team";
 
 const MILESTONES = [
   {
@@ -29,98 +31,86 @@ const MILESTONES = [
 ];
 
 export function AboutPage({ onOpenQuote }: { onOpenQuote: () => void }) {
-  const management = TEAM_MEMBERS.filter((m) => m.group === "management");
-  const technical = TEAM_MEMBERS.filter((m) => m.group === "technical");
-
   return (
-    <div className="text-[#2B211A] pt-8 sm:pt-12 pb-16">
+    <div className="bg-white text-[#182919]">
       {/* Page Hero */}
-      <section className="mx-auto max-w-[1280px] px-4 sm:px-8 pb-16">
-        <div className="rounded-[34px] glass-champagne p-6 sm:p-10 lg:p-12">
+      <section className="bg-[#F5F7F0] py-12 sm:py-16 border-b border-[#E4EBE0]">
+        <div className="mx-auto max-w-[1240px] px-4 sm:px-6">
           <div className="grid gap-10 lg:grid-cols-12 items-center">
             <div className="lg:col-span-7 space-y-5">
-              <span className="font-mono-label text-[11px] text-[#3F5E47]">
-                About Unigrow Garden Shop &amp; Landscapes
-              </span>
-              <h1 className="font-editorial text-4xl sm:text-6xl font-semibold leading-[1.03] text-[#2B211A]">
-                Growing Dreams,{" "}
-                <span className="text-[#3F5E47] italic font-medium">
-                  Creating Green Spaces
-                </span>
-              </h1>
-              <p className="text-base leading-relaxed text-[#5A493C] max-w-2xl">
-                Founded by Dr. P. Vimalanathan in 2013, Unigrow has grown from an
-                agricultural export enterprise into a comprehensive landscaping, garden
-                development, horticulture, and garden-supply brand across Tamil Nadu and
-                global markets.
-              </p>
-              <div className="grid grid-cols-2 sm:grid-cols-3 gap-4 pt-2 max-w-lg">
+              <FadeIn immediate delay={0.05} y={20}>
+                <p className="inline-flex items-center gap-1.5 text-sm font-semibold italic text-[#4E6E2A]">
+                  <Leaf className="h-4 w-4" />
+                  <span>About Unigrow Garden Shop &amp; Landscapes</span>
+                </p>
+              </FadeIn>
+              <FadeIn immediate delay={0.15} y={30}>
+                <h1 className="text-3xl sm:text-5xl font-extrabold leading-[1.12] text-[#182919]">
+                  Growing Dreams,{" "}
+                  <span className="font-script text-[1.2em] font-bold text-[#4E6E2A]">
+                    Creating Green Spaces
+                  </span>
+                </h1>
+              </FadeIn>
+              <FadeIn immediate delay={0.25} y={20}>
+                <p className="text-sm sm:text-base leading-relaxed text-[#526052] max-w-2xl">
+                  Founded by Dr. P. Vimalanathan in 2013, Unigrow has grown from an
+                  agricultural export enterprise into a comprehensive landscaping, garden
+                  development, horticulture, and garden-supply brand across Tamil Nadu and
+                  global markets.
+                </p>
+              </FadeIn>
+              <FadeIn immediate delay={0.35} y={20} className="grid grid-cols-2 sm:grid-cols-3 gap-4 pt-2 max-w-lg">
                 {COMPANY.verifiedStats.map((st) => (
                   <div
                     key={st.label}
-                    className="rounded-2xl glass-frosted bg-white/75 p-4"
+                    className="rounded-2xl bg-white border border-[#DCE5CA] p-4 shadow-xs"
                   >
-                    <p className="font-editorial text-3xl sm:text-4xl font-semibold text-[#3F5E47]">
+                    <p className="text-2xl sm:text-3xl font-extrabold text-[#4E6E2A]">
                       <CountUpNumber target={st.value} suffix={st.suffix} />
                     </p>
-                    <p className="font-mono-label mt-1 text-[9.5px] text-[#7D6D5F]">
+                    <p className="mt-1 text-xs font-semibold text-[#526052]">
                       {st.label}
                     </p>
                   </div>
                 ))}
-                <div className="rounded-2xl glass-frosted bg-white/75 p-4">
-                  <p className="font-editorial text-3xl sm:text-4xl font-semibold text-[#2B211A]">
+                <div className="rounded-2xl bg-white border border-[#DCE5CA] p-4 shadow-xs">
+                  <p className="text-2xl sm:text-3xl font-extrabold text-[#1D3C20]">
                     2013
                   </p>
-                  <p className="font-mono-label mt-1 text-[9.5px] text-[#7D6D5F]">
+                  <p className="mt-1 text-xs font-semibold text-[#526052]">
                     Established
                   </p>
                 </div>
-              </div>
+              </FadeIn>
             </div>
 
-            <div className="lg:col-span-5">
-              <div className="overflow-hidden rounded-[32px] border border-white/80 bg-white/60 p-2 shadow-[0_24px_60px_rgba(43,33,26,0.12)]">
+            <FadeIn immediate delay={0.3} x={30} y={0} className="lg:col-span-5">
+              <div className="overflow-hidden rounded-3xl border-4 border-white shadow-lg">
                 <img
                   src="/assets/images/hero/about-story.jpg"
                   alt="Unigrow decorative stone garden pathway and vibrant flowering borders"
-                  className="h-[360px] w-full rounded-[24px] object-cover"
+                  className="h-[340px] w-full object-cover"
                 />
               </div>
-            </div>
+            </FadeIn>
           </div>
         </div>
       </section>
 
       {/* Founder's Message */}
-      <section className="py-10 mx-auto max-w-[1280px] px-4 sm:px-8">
-        <SectionReveal className="rounded-[34px] glass-frosted p-6 sm:p-10 grid gap-10 lg:grid-cols-12 items-center">
-          <div className="lg:col-span-4">
-            <div className="overflow-hidden rounded-[28px] border border-white/80 bg-white/75 p-2 shadow-xl">
-              <img
-                src="/assets/images/hero/founder-vimalanathan.jpg"
-                alt="Dr. P. Vimalanathan — Founder of Unigrow Garden Shop & Landscapes"
-                className="h-[400px] w-full rounded-[20px] object-cover object-top"
-              />
-              <div className="p-4">
-                <h2 className="font-editorial text-2xl font-semibold text-[#2B211A]">
-                  Dr. P. Vimalanathan
-                </h2>
-                <p className="font-mono-label mt-1 text-[10px] text-[#3F5E47]">
-                  Founder &middot; Unigrow Garden Shop &amp; Landscapes
-                </p>
-              </div>
-            </div>
-          </div>
-
-          <div className="lg:col-span-8 space-y-5">
-            <span className="font-mono-label text-[11px] text-[#3F5E47]">
-              Founder&apos;s Message
-            </span>
-            <h2 className="font-editorial text-3xl sm:text-4xl font-semibold text-[#2B211A]">
-              &ldquo;We don&apos;t just design landscapes; we craft living sanctuaries.&rdquo;
-            </h2>
-            <div className="space-y-4 text-sm sm:text-base leading-relaxed text-[#5A493C]">
+      <section className="py-14 sm:py-18 mx-auto max-w-[1240px] px-4 sm:px-6">
+        <SectionReveal className="rounded-3xl tpl-sage-panel p-6 sm:p-10 lg:p-12">
+          <div className="max-w-4xl space-y-5">
+            <p className="inline-flex items-center gap-1.5 text-sm font-semibold italic text-[#4E6E2A]">
+              <Leaf className="h-4 w-4" />
+              <span>Founder&apos;s Message</span>
+            </p>
+            <AnimatedText
+              text="“We don't just design landscapes; we craft living sanctuaries.”"
+              className="text-2xl sm:text-4xl font-extrabold text-[#182919] leading-snug"
+            />
+            <div className="space-y-4 text-sm sm:text-[15px] leading-relaxed text-[#4E5B4E]">
               <p>
                 A decade ago, we embarked on this journey with a simple yet profound
                 belief—that green spaces have the power to transform not just the
@@ -133,11 +123,11 @@ export function AboutPage({ onOpenQuote }: { onOpenQuote: () => void }) {
                 Our commitment to this belief has driven us to acquire expertise, to
                 innovate, and to provide services that elevate outdoor spaces. We have
                 had the privilege of partnering with over{" "}
-                <strong className="text-[#3F5E47]">1,200 clients</strong> and bringing
+                <strong className="text-[#1D3C20]">1,200 clients</strong> and bringing
                 life to more than{" "}
-                <strong className="text-[#3F5E47]">1,350 projects</strong>, spanning
+                <strong className="text-[#1D3C20]">1,350 projects</strong>, spanning
                 numerous countries including{" "}
-                <span className="text-[#2B211A] font-medium">
+                <span className="text-[#182919] font-medium">
                   {COMPANY.exportCountries.join(", ")}
                 </span>
                 , and many more.
@@ -147,77 +137,94 @@ export function AboutPage({ onOpenQuote }: { onOpenQuote: () => void }) {
                 quality, and a deep-rooted love for all things green.
               </p>
             </div>
-            <div className="pt-2 flex flex-wrap gap-3">
-              <button
-                type="button"
-                onClick={onOpenQuote}
-                className="inline-flex items-center gap-2 rounded-full bg-[#3F5E47] px-6 py-3 text-sm font-semibold text-[#FAF6F0] hover:bg-[#2B211A] transition-colors cursor-pointer"
-              >
-                <span>Consult With Our Team</span>
-                <ArrowRight className="h-4 w-4" />
-              </button>
+            <div className="pt-2 flex flex-wrap items-center justify-between gap-4 border-t border-[#D3DEC0]">
+              <div>
+                <p className="text-base font-bold text-[#182919]">
+                  Dr. P. Vimalanathan
+                </p>
+                <p className="text-xs font-semibold text-[#4E6E2A]">
+                  Founder &middot; Unigrow Garden Shop &amp; Landscapes
+                </p>
+              </div>
+              <Magnet padding={80} strength={10}>
+                <button
+                  type="button"
+                  onClick={onOpenQuote}
+                  className="inline-flex items-center gap-2 rounded-lg bg-[#4E6E2A] hover:bg-[#1D3C20] px-6 py-3 text-sm font-semibold text-white transition-colors cursor-pointer"
+                >
+                  <span>Consult With Our Team</span>
+                  <ArrowRight className="h-4 w-4" />
+                </button>
+              </Magnet>
             </div>
           </div>
         </SectionReveal>
       </section>
 
       {/* Milestones */}
-      <section className="py-14 sm:py-16 mx-auto max-w-[1280px] px-4 sm:px-8">
-        <SectionReveal className="mb-10">
-          <span className="font-mono-label text-[11px] text-[#3F5E47]">
-            Our Journey Since 2013
-          </span>
-          <h2 className="font-editorial mt-2 text-3xl sm:text-5xl font-semibold text-[#2B211A]">
-            Company Milestones
-          </h2>
-        </SectionReveal>
-        <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-4">
-          {MILESTONES.map((m, idx) => (
-            <SectionReveal key={m.year} delay={idx * 0.06}>
-              <div className="h-full rounded-[28px] glass-frosted p-6">
-                <span className="inline-flex rounded-full bg-[#E2E9DE] px-3 py-1 font-mono text-xs font-semibold text-[#3F5E47]">
-                  {m.year}
-                </span>
-                <h3 className="font-editorial mt-4 text-2xl font-semibold text-[#2B211A]">
-                  {m.title}
-                </h3>
-                <p className="mt-2 text-sm leading-relaxed text-[#5A493C]">
-                  {m.desc}
-                </p>
-              </div>
-            </SectionReveal>
-          ))}
+      <section className="bg-[#F7F9F3] py-14 sm:py-18 border-y border-[#E4EBE0]">
+        <div className="mx-auto max-w-[1240px] px-4 sm:px-6">
+          <SectionReveal className="mb-10">
+            <p className="inline-flex items-center gap-1.5 text-sm font-semibold italic text-[#4E6E2A]">
+              <Leaf className="h-4 w-4" />
+              <span>Our Journey Since 2013</span>
+            </p>
+            <h2 className="mt-1.5 text-3xl sm:text-4xl font-extrabold text-[#182919]">
+              Company Milestones
+            </h2>
+          </SectionReveal>
+          <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-4">
+            {MILESTONES.map((m, idx) => (
+              <SectionReveal key={m.year} delay={idx * 0.05}>
+                <div className="h-full rounded-2xl tpl-card p-6">
+                  <span className="inline-flex rounded-full bg-[#E7EFE0] px-3 py-1 text-xs font-bold text-[#4E6E2A]">
+                    {m.year}
+                  </span>
+                  <h3 className="mt-4 text-lg font-bold text-[#182919]">
+                    {m.title}
+                  </h3>
+                  <p className="mt-2 text-xs sm:text-[13px] leading-relaxed text-[#526052]">
+                    {m.desc}
+                  </p>
+                </div>
+              </SectionReveal>
+            ))}
+          </div>
         </div>
       </section>
 
       {/* Vision, Mission & Core Values */}
-      <section className="py-10 mx-auto max-w-[1280px] px-4 sm:px-8 space-y-12">
+      <section className="py-14 sm:py-18 mx-auto max-w-[1240px] px-4 sm:px-6 space-y-12">
         <div className="grid gap-6 md:grid-cols-2">
           <SectionReveal>
-            <div className="h-full rounded-[32px] glass-sage text-[#FAF6F0] p-8">
-              <div className="mb-4 inline-flex h-11 w-11 items-center justify-center rounded-2xl bg-white/15 text-[#FAF6F0]">
+            <div className="h-full rounded-3xl bg-[#1D3C20] text-white p-8">
+              <div className="mb-4 inline-flex h-11 w-11 items-center justify-center rounded-xl bg-[#4E6E2A] text-white">
                 <Compass className="h-5 w-5" />
               </div>
-              <p className="font-mono-label text-[10.5px] text-[#D8E2D2]">Our Vision</p>
-              <h3 className="font-editorial mt-2 text-3xl font-semibold">
+              <p className="text-xs font-bold uppercase tracking-wider text-[#9DC183]">
+                Our Vision
+              </p>
+              <h3 className="mt-2 text-2xl sm:text-3xl font-extrabold">
                 A Greener, Inspiring World
               </h3>
-              <p className="mt-3 text-sm sm:text-base leading-relaxed text-[#FAF6F0]/90">
+              <p className="mt-3 text-sm sm:text-base leading-relaxed text-[#D4E2D2]">
                 {COMPANY.vision}
               </p>
             </div>
           </SectionReveal>
 
           <SectionReveal delay={0.08}>
-            <div className="h-full rounded-[32px] glass-champagne text-[#2B211A] p-8">
-              <div className="mb-4 inline-flex h-11 w-11 items-center justify-center rounded-2xl bg-white/80 text-[#3F5E47]">
+            <div className="h-full rounded-3xl tpl-sage-panel text-[#182919] p-8">
+              <div className="mb-4 inline-flex h-11 w-11 items-center justify-center rounded-xl bg-[#4E6E2A] text-white">
                 <Target className="h-5 w-5" />
               </div>
-              <p className="font-mono-label text-[10.5px] text-[#3F5E47]">Our Mission</p>
-              <h3 className="font-editorial mt-2 text-3xl font-semibold">
+              <p className="text-xs font-bold uppercase tracking-wider text-[#4E6E2A]">
+                Our Mission
+              </p>
+              <h3 className="mt-2 text-2xl sm:text-3xl font-extrabold">
                 Expertise &amp; Eco-Conscious Care
               </h3>
-              <p className="mt-3 text-sm sm:text-base leading-relaxed text-[#5A493C]">
+              <p className="mt-3 text-sm sm:text-base leading-relaxed text-[#4E5B4E]">
                 {COMPANY.mission}
               </p>
             </div>
@@ -225,17 +232,19 @@ export function AboutPage({ onOpenQuote }: { onOpenQuote: () => void }) {
         </div>
 
         <div>
-          <h2 className="font-editorial text-3xl sm:text-4xl font-semibold text-[#2B211A] mb-6">
+          <h2 className="text-3xl font-extrabold text-[#182919] mb-6">
             Core Values
           </h2>
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {COMPANY.coreValues.map((val) => (
-              <div key={val.title} className="rounded-[24px] glass-frosted p-6">
-                <Sprout className="h-5 w-5 text-[#3F5E47] mb-3" />
-                <h3 className="font-editorial text-2xl font-semibold text-[#2B211A]">
+              <div key={val.title} className="rounded-2xl tpl-card p-6">
+                <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-[#E7EFE0] text-[#4E6E2A] mb-3">
+                  <Sprout className="h-5 w-5" />
+                </span>
+                <h3 className="text-lg font-bold text-[#182919]">
                   {val.title}
                 </h3>
-                <p className="mt-1.5 text-sm text-[#5A493C] leading-relaxed">
+                <p className="mt-1.5 text-xs sm:text-[13px] text-[#526052] leading-relaxed">
                   {val.desc}
                 </p>
               </div>
@@ -244,107 +253,32 @@ export function AboutPage({ onOpenQuote }: { onOpenQuote: () => void }) {
         </div>
       </section>
 
-      {/* Management & Technical Team */}
-      <section className="py-14 sm:py-16 mx-auto max-w-[1280px] px-4 sm:px-8 space-y-14">
-        <div>
-          <div className="flex flex-wrap items-end justify-between gap-4 mb-8">
-            <div>
-              <span className="font-mono-label text-[11px] text-[#3F5E47]">
-                Management Team
+      {/* Global Export Footprint */}
+      <section className="bg-[#F7F9F3] py-14 sm:py-16 border-t border-[#E4EBE0]">
+        <div className="mx-auto max-w-[1240px] px-4 sm:px-6">
+          <div className="rounded-3xl tpl-sage-panel p-6 sm:p-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+            <div className="flex items-start gap-4">
+              <span className="inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-[#4E6E2A] text-white">
+                <Globe2 className="h-6 w-6" />
               </span>
-              <h2 className="font-editorial mt-1 text-3xl sm:text-4xl font-semibold text-[#2B211A]">
-                Leadership &amp; Operations
-              </h2>
+              <div>
+                <h3 className="text-xl font-bold text-[#182919]">
+                  Global Export Heritage
+                </h3>
+                <p className="mt-1 text-sm text-[#4E5B4E]">
+                  Supplying cocopeat, organic manures, and horticultural commodities to{" "}
+                  {COMPANY.exportCountries.join(", ")}.
+                </p>
+              </div>
             </div>
             <Link
-              to="/team"
-              className="text-xs font-mono-label text-[#3F5E47] hover:text-[#2B211A]"
+              to="/contact"
+              className="inline-flex items-center gap-2 rounded-lg bg-[#1D3C20] hover:bg-[#142B16] px-5 py-2.5 text-xs font-semibold text-white shrink-0 transition-colors"
             >
-              Dedicated Team Page &rarr;
+              <span>Enquire for Exports</span>
+              <ArrowRight className="h-3.5 w-3.5" />
             </Link>
           </div>
-          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-5">
-            {management.map((m) => (
-              <div
-                key={m.name}
-                className="overflow-hidden rounded-[26px] glass-frosted p-2"
-              >
-                <img
-                  src={m.image}
-                  alt={m.name}
-                  loading="lazy"
-                  className="h-56 w-full rounded-[20px] object-cover object-top"
-                />
-                <div className="p-3.5">
-                  <p className="font-mono-label text-[9.5px] text-[#3F5E47]">
-                    {m.qualification}
-                  </p>
-                  <h3 className="font-editorial mt-1 text-xl font-semibold text-[#2B211A]">
-                    {m.name}
-                  </h3>
-                  <p className="mt-0.5 text-xs text-[#5A493C]">{m.role}</p>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-
-        <div>
-          <div className="mb-8">
-            <span className="font-mono-label text-[11px] text-[#3F5E47]">
-              Technical Team
-            </span>
-            <h2 className="font-editorial mt-1 text-3xl sm:text-4xl font-semibold text-[#2B211A]">
-              Architects, Designers &amp; Field Specialists
-            </h2>
-          </div>
-          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-5">
-            {technical.map((m) => (
-              <div
-                key={m.name}
-                className="overflow-hidden rounded-[26px] glass-frosted p-2"
-              >
-                <img
-                  src={m.image}
-                  alt={m.name}
-                  loading="lazy"
-                  className="h-56 w-full rounded-[20px] object-cover object-top"
-                />
-                <div className="p-3.5">
-                  <p className="font-mono-label text-[9.5px] text-[#3F5E47]">
-                    {m.qualification}
-                  </p>
-                  <h3 className="font-editorial mt-1 text-xl font-semibold text-[#2B211A]">
-                    {m.name}
-                  </h3>
-                  <p className="mt-0.5 text-xs text-[#5A493C]">{m.role}</p>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-
-        {/* Export Footprint */}
-        <div className="rounded-[28px] glass-champagne p-6 sm:p-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
-          <div className="flex items-start gap-4">
-            <Globe2 className="h-8 w-8 text-[#3F5E47] shrink-0 mt-1" />
-            <div>
-              <h3 className="font-editorial text-2xl font-semibold text-[#2B211A]">
-                Global Export Heritage
-              </h3>
-              <p className="mt-1 text-sm text-[#5A493C]">
-                Supplying cocopeat, organic manures, and horticultural commodities to{" "}
-                {COMPANY.exportCountries.join(", ")}.
-              </p>
-            </div>
-          </div>
-          <Link
-            to="/contact"
-            className="inline-flex items-center gap-2 rounded-full bg-[#3F5E47] px-5 py-2.5 text-xs font-semibold text-[#FAF6F0] hover:bg-[#2B211A] shrink-0"
-          >
-            <span>Enquire for Exports</span>
-            <ArrowRight className="h-3.5 w-3.5" />
-          </Link>
         </div>
       </section>
     </div>

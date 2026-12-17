@@ -36,7 +36,13 @@ async function appendRecord<T>(filePath: string, record: T): Promise<boolean> {
   try {
     await ensureJsonFile(filePath);
     const raw = await fs.readFile(filePath, "utf-8");
-    const list = JSON.parse(raw) as T[];
+    let list: T[] = [];
+    try {
+      const parsed = JSON.parse(raw);
+      if (Array.isArray(parsed)) list = parsed as T[];
+    } catch {
+      list = [];
+    }
     list.push(record);
     await fs.writeFile(filePath, JSON.stringify(list, null, 2) + "\n", "utf-8");
     return true;
@@ -132,54 +138,64 @@ app.post("/api/enquiries", async (req, res) => {
 
     let emailDelivered = false;
     if (process.env.SMTP_HOST && process.env.SMTP_USER && process.env.SMTP_PASS) {
-      const transporter = nodemailer.createTransport({
-        host: process.env.SMTP_HOST,
-        port: Number(process.env.SMTP_PORT || 587),
-        secure: Number(process.env.SMTP_PORT) === 465,
-        auth: {
-          user: process.env.SMTP_USER,
-          pass: process.env.SMTP_PASS,
-        },
-      });
-      await transporter.sendMail({
-        from: `"Unigrow Website" <${process.env.SMTP_USER}>`,
-        to: process.env.ENQUIRY_TO_EMAIL || "info@unigrowlandscapes.com",
-        replyTo: entry.email,
-        subject: `[${entry.id}] New Enquiry: ${entry.productName || entry.serviceRequired} — ${entry.fullName}`,
-        text: [
-          `Reference: ${entry.id}`,
-          `Name: ${entry.fullName}`,
-          `Email: ${entry.email}`,
-          `Mobile: ${entry.phone}`,
-          `Location: ${entry.location}`,
-          `Service: ${entry.serviceRequired}`,
-          `Project Type: ${entry.projectType}`,
-          `Approx. Area: ${entry.projectArea}`,
-          entry.productName ? `Product: ${entry.productName}` : "",
-          `Source: ${entry.sourcePage}`,
-          "",
-          `Message:\n${entry.message}`,
-        ]
-          .filter(Boolean)
-          .join("\n"),
-      });
-      emailDelivered = true;
+      try {
+        const transporter = nodemailer.createTransport({
+          host: process.env.SMTP_HOST,
+          port: Number(process.env.SMTP_PORT || 587),
+          secure: Number(process.env.SMTP_PORT) === 465,
+          auth: {
+            user: process.env.SMTP_USER,
+            pass: process.env.SMTP_PASS,
+          },
+        });
+        await transporter.sendMail({
+          from: `"Unigrow Website" <${process.env.SMTP_USER}>`,
+          to: process.env.ENQUIRY_TO_EMAIL || "info@unigrowlandscapes.com",
+          replyTo: entry.email,
+          subject: `[${entry.id}] New Enquiry: ${entry.productName || entry.serviceRequired} — ${entry.fullName}`,
+          text: [
+            `Reference: ${entry.id}`,
+            `Name: ${entry.fullName}`,
+            `Email: ${entry.email}`,
+            `Mobile: ${entry.phone}`,
+            `Location: ${entry.location}`,
+            `Service: ${entry.serviceRequired}`,
+            `Project Type: ${entry.projectType}`,
+            `Approx. Area: ${entry.projectArea}`,
+            entry.productName ? `Product: ${entry.productName}` : "",
+            `Source: ${entry.sourcePage}`,
+            "",
+            `Message:\n${entry.message}`,
+          ]
+            .filter(Boolean)
+            .join("\n"),
+        });
+        emailDelivered = true;
+      } catch (mailErr) {
+        console.warn("SMTP email delivery failed:", mailErr);
+      }
     }
 
     let supabaseSynced = false;
     if (process.env.SUPABASE_URL && process.env.SUPABASE_SERVICE_ROLE_KEY) {
-      const sbResp = await fetch(`${process.env.SUPABASE_URL}/rest/v1/enquiries`, {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          apikey: process.env.SUPABASE_SERVICE_ROLE_KEY,
-          Authorization: `Bearer ${process.env.SUPABASE_SERVICE_ROLE_KEY}`,
-          Prefer: "return=minimal",
-        },
-        body: JSON.stringify(entry),
-      });
-      if (sbResp.ok) {
-        supabaseSynced = true;
+      try {
+        const sbResp = await fetch(`${process.env.SUPABASE_URL}/rest/v1/enquiries`, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            apikey: process.env.SUPABASE_SERVICE_ROLE_KEY,
+            Authorization: `Bearer ${process.env.SUPABASE_SERVICE_ROLE_KEY}`,
+            Prefer: "return=minimal",
+          },
+          body: JSON.stringify(entry),
+        });
+        if (sbResp.ok) {
+          supabaseSynced = true;
+        } else {
+          console.warn("Supabase sync returned status:", sbResp.status);
+        }
+      } catch (sbErr) {
+        console.warn("Supabase enquiry sync failed:", sbErr);
       }
     }
 
@@ -222,7 +238,15 @@ app.post("/api/newsletter", async (req, res) => {
     try {
       await ensureJsonFile(SUBSCRIBERS_FILE);
       const raw = await fs.readFile(SUBSCRIBERS_FILE, "utf-8");
-      const list = JSON.parse(raw) as Array<{ email: string; subscribedAt: string }>;
+      let list: Array<{ email: string; subscribedAt: string }> = [];
+      try {
+        const parsed = JSON.parse(raw);
+        if (Array.isArray(parsed)) {
+          list = parsed as Array<{ email: string; subscribedAt: string }>;
+        }
+      } catch {
+        list = [];
+      }
       if (!list.some((item) => item.email === email)) {
         list.push({ email, subscribedAt: new Date().toISOString() });
         await fs.writeFile(SUBSCRIBERS_FILE, JSON.stringify(list, null, 2) + "\n", "utf-8");
