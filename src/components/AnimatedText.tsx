@@ -52,7 +52,11 @@ export function AnimatedText({ text, className = "" }: AnimatedTextProps) {
   });
 
   if (prefersReduced) {
-    return <p className={className}>{text}</p>;
+    return (
+      <p ref={containerRef} className={className}>
+        {text}
+      </p>
+    );
   }
 
   const words = text.split(" ");

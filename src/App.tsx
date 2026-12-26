@@ -14,6 +14,7 @@ import { ProjectsPage } from "./pages/ProjectsPage";
 import { TeamPage } from "./pages/TeamPage";
 import { BlogPage } from "./pages/BlogPage";
 import { ContactPage } from "./pages/ContactPage";
+import { ExportsPage } from "./pages/ExportsPage";
 
 function ScrollToTop() {
   const { pathname } = useLocation();
@@ -51,6 +52,7 @@ export function App() {
             <Route path="/products/:slug" element={<ProductDetailPage />} />
             <Route path="/projects" element={<ProjectsPage onOpenQuote={(svc) => openQuote(svc)} />} />
             <Route path="/team" element={<TeamPage />} />
+            <Route path="/exports" element={<ExportsPage onOpenQuote={openQuote} />} />
             <Route path="/blog" element={<BlogPage />} />
             <Route path="/contact" element={<ContactPage />} />
             <Route path="*" element={<HomePage onOpenQuote={openQuote} />} />

@@ -1,5 +1,6 @@
 import { FormEvent, useState } from "react";
 import { Link } from "react-router-dom";
+import { motion, useReducedMotion } from "framer-motion";
 import {
   Mail,
   Phone,
@@ -24,8 +25,11 @@ const FOOTER_SOCIALS = [
 ];
 
 export function Footer() {
+  const prefersReduced = useReducedMotion();
   const [email, setEmail] = useState("");
-  const [status, setStatus] = useState<{ ok: boolean; text: string } | null>(null);
+  const [status, setStatus] = useState<{ ok: boolean; text: string } | null>(
+    null
+  );
   const [loading, setLoading] = useState(false);
 
   async function handleSubscribe(e: FormEvent) {
@@ -47,10 +51,16 @@ export function Footer() {
         setStatus({ ok: true, text: data.message });
         setEmail("");
       } else {
-        setStatus({ ok: false, text: data.error || "Unable to subscribe right now." });
+        setStatus({
+          ok: false,
+          text: data.error || "Unable to subscribe right now.",
+        });
       }
     } catch {
-      setStatus({ ok: false, text: "Subscription service unreachable right now." });
+      setStatus({
+        ok: false,
+        text: "Subscription service unreachable right now.",
+      });
     } finally {
       setLoading(false);
     }
@@ -61,7 +71,6 @@ export function Footer() {
       {/* Olive-Green Newsletter Strip */}
       <section className="bg-white px-4 py-8 sm:px-6">
         <div className="relative mx-auto max-w-[1240px] overflow-hidden rounded-2xl bg-[#4E6E2A] px-6 py-7 text-white shadow-[0_14px_34px_rgba(29,60,32,0.16)] sm:px-10 sm:py-8">
-          {/* Subtle Decorative Leaf Line Art */}
           <svg
             aria-hidden="true"
             viewBox="0 0 120 120"
@@ -114,7 +123,9 @@ export function Footer() {
                     status.ok ? "text-white" : "text-[#FDE8DF]"
                   }`}
                 >
-                  {status.ok && <CheckCircle2 className="h-3.5 w-3.5 shrink-0" />}
+                  {status.ok && (
+                    <CheckCircle2 className="h-3.5 w-3.5 shrink-0" />
+                  )}
                   <span>{status.text}</span>
                 </p>
               )}
@@ -123,29 +134,15 @@ export function Footer() {
         </div>
       </section>
 
-      {/* Deep Forest Green Footer */}
-      <footer className="relative overflow-hidden bg-[#17331A] text-white">
-        {/* Subtle Decorative Leaf Line Art Bottom Right */}
-        <svg
-          aria-hidden="true"
-          viewBox="0 0 180 180"
-          className="pointer-events-none absolute -bottom-4 right-2 h-40 w-40 text-white/10"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="1.5"
-        >
-          <path d="M160 170C140 120 110 75 60 35" />
-          <path d="M132 132C150 118 158 96 146 78C128 88 122 112 132 132Z" />
-          <path d="M104 94C116 74 110 50 92 38C78 56 84 80 104 94Z" />
-          <path d="M98 118C74 114 54 126 48 146C68 154 90 140 98 118Z" />
-        </svg>
-
-        <div className="relative z-10 mx-auto max-w-[1240px] px-4 pt-12 pb-8 sm:px-6">
-          <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-12">
+      {/* Template-Matched Deep Organic Charcoal-Pine Footer */}
+      <footer className="relative overflow-hidden bg-[#141A13] text-white">
+        <div className="relative z-10 mx-auto max-w-[1240px] px-4 pt-12 pb-4 sm:px-6">
+          {/* Existing 5-Column Footer Content Preserved Unchanged */}
+          <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-12 pb-6">
             {/* Brand Column */}
             <div className="lg:col-span-3 space-y-4">
               <Link to="/" className="inline-flex items-center gap-3">
-                <span className="h-11 w-11 rounded-full bg-white p-0.5 shrink-0">
+                <span className="h-10 w-10 rounded-full bg-white p-0.5 shrink-0">
                   <img
                     src={COMPANY.logoUrl}
                     alt="Unigrow Garden Shop & Landscapes Logo"
@@ -153,19 +150,19 @@ export function Footer() {
                   />
                 </span>
                 <div className="leading-tight">
-                  <p className="text-lg font-extrabold tracking-tight text-white">
+                  <p className="text-base font-extrabold tracking-tight text-white">
                     Unigrow
                   </p>
-                  <p className="text-[10px] font-semibold tracking-[0.2em] uppercase text-[#9DC183]">
+                  <p className="text-[10px] font-semibold tracking-[0.2em] uppercase text-[#C9EE63]">
                     Landscapes
                   </p>
                 </div>
               </Link>
 
-              <p className="text-xs sm:text-[13px] leading-relaxed text-[#B9C9B6]">
-                Founded in 2013 by {COMPANY.founder} under {COMPANY.parentCompany}.
-                We cultivate healthier green spaces, sustainable landscapes, and
-                export-grade horticultural supplies.
+              <p className="text-xs sm:text-[13px] leading-relaxed text-[#A7B5A3]">
+                Founded in 2013 by {COMPANY.founder} under{" "}
+                {COMPANY.parentCompany}. We cultivate healthier green spaces,
+                sustainable landscapes, and export-grade horticultural supplies.
               </p>
 
               <div className="flex items-center gap-2 pt-1">
@@ -178,7 +175,7 @@ export function Footer() {
                       target="_blank"
                       rel="noopener noreferrer"
                       aria-label={name}
-                      className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-[#274B2A] text-[#D7E6D4] hover:bg-[#4E6E2A] hover:text-white transition-colors"
+                      className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-white/15 bg-white/5 text-[#D7E6D4] hover:bg-[#C9EE63] hover:text-[#141A13] transition-colors"
                     >
                       <Icon className="h-3.5 w-3.5" />
                     </a>
@@ -189,20 +186,23 @@ export function Footer() {
 
             {/* Quick Links */}
             <div className="lg:col-span-2 space-y-3">
-              <h3 className="text-sm font-bold text-white">Quick Links</h3>
-              <ul className="space-y-2 text-xs sm:text-[13px] text-[#B9C9B6]">
+              <h3 className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#8E9D8A]">
+                Quick Links
+              </h3>
+              <ul className="space-y-2 text-xs sm:text-[13px] text-[#C8D3C4]">
                 {[
                   { label: "Home", to: "/" },
                   { label: "About Us", to: "/about" },
                   { label: "Services", to: "/services" },
                   { label: "Products", to: "/products" },
+                  { label: "Exports", to: "/exports" },
                   { label: "Projects", to: "/projects" },
                   { label: "Contact Us", to: "/contact" },
                 ].map((item) => (
                   <li key={item.to}>
                     <Link
                       to={item.to}
-                      className="hover:text-white transition-colors"
+                      className="hover:text-[#C9EE63] transition-colors"
                     >
                       {item.label}
                     </Link>
@@ -213,13 +213,15 @@ export function Footer() {
 
             {/* Services */}
             <div className="lg:col-span-3 space-y-3">
-              <h3 className="text-sm font-bold text-white">Services</h3>
-              <ul className="space-y-2 text-xs sm:text-[13px] text-[#B9C9B6]">
+              <h3 className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#8E9D8A]">
+                Services
+              </h3>
+              <ul className="space-y-2 text-xs sm:text-[13px] text-[#C8D3C4]">
                 {SERVICES.map((s) => (
                   <li key={s.slug}>
                     <Link
                       to={`/services/${s.slug}`}
-                      className="hover:text-white transition-colors"
+                      className="hover:text-[#C9EE63] transition-colors"
                     >
                       {s.title}
                     </Link>
@@ -230,22 +232,30 @@ export function Footer() {
 
             {/* Resources */}
             <div className="lg:col-span-2 space-y-3">
-              <h3 className="text-sm font-bold text-white">Resources</h3>
-              <ul className="space-y-2 text-xs sm:text-[13px] text-[#B9C9B6]">
+              <h3 className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#8E9D8A]">
+                Resources
+              </h3>
+              <ul className="space-y-2 text-xs sm:text-[13px] text-[#C8D3C4]">
                 <li>
-                  <Link to="/blog" className="hover:text-white transition-colors">
+                  <Link
+                    to="/blog"
+                    className="hover:text-[#C9EE63] transition-colors"
+                  >
                     Gardening Guides
                   </Link>
                 </li>
                 <li>
-                  <Link to="/team" className="hover:text-white transition-colors">
+                  <Link
+                    to="/team"
+                    className="hover:text-[#C9EE63] transition-colors"
+                  >
                     Leadership &amp; Team
                   </Link>
                 </li>
                 <li>
                   <Link
                     to="/products?category=Cocopeat"
-                    className="hover:text-white transition-colors"
+                    className="hover:text-[#C9EE63] transition-colors"
                   >
                     Cocopeat Exports
                   </Link>
@@ -253,7 +263,7 @@ export function Footer() {
                 <li>
                   <Link
                     to="/products?category=Bio%20Fertilizers"
-                    className="hover:text-white transition-colors"
+                    className="hover:text-[#C9EE63] transition-colors"
                   >
                     Bio Fertilizers
                   </Link>
@@ -261,7 +271,7 @@ export function Footer() {
                 <li>
                   <Link
                     to="/products?category=Live%20Plants"
-                    className="hover:text-white transition-colors"
+                    className="hover:text-[#C9EE63] transition-colors"
                   >
                     Live Plants Library
                   </Link>
@@ -271,10 +281,12 @@ export function Footer() {
 
             {/* Contact Us */}
             <div className="lg:col-span-2 space-y-3">
-              <h3 className="text-sm font-bold text-white">Contact Us</h3>
-              <ul className="space-y-2.5 text-xs text-[#B9C9B6]">
+              <h3 className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#8E9D8A]">
+                Contact Us
+              </h3>
+              <ul className="space-y-2.5 text-xs text-[#C8D3C4]">
                 <li className="flex items-start gap-2">
-                  <Phone className="h-3.5 w-3.5 text-[#9DC183] shrink-0 mt-0.5" />
+                  <Phone className="h-3.5 w-3.5 text-[#C9EE63] shrink-0 mt-0.5" />
                   <div className="flex flex-col gap-0.5">
                     {COMPANY.phones.map((ph) => (
                       <a
@@ -288,7 +300,7 @@ export function Footer() {
                   </div>
                 </li>
                 <li className="flex items-start gap-2">
-                  <Mail className="h-3.5 w-3.5 text-[#9DC183] shrink-0 mt-0.5" />
+                  <Mail className="h-3.5 w-3.5 text-[#C9EE63] shrink-0 mt-0.5" />
                   <a
                     href={`mailto:${COMPANY.email}`}
                     className="hover:text-white transition-colors break-all"
@@ -297,18 +309,21 @@ export function Footer() {
                   </a>
                 </li>
                 <li className="flex items-start gap-2">
-                  <MapPin className="h-3.5 w-3.5 text-[#9DC183] shrink-0 mt-0.5" />
+                  <MapPin className="h-3.5 w-3.5 text-[#C9EE63] shrink-0 mt-0.5" />
                   <span>
-                    Vadavalli, Coimbatore &amp; Adhiyaman Kottai, Dharmapuri, Tamil Nadu
+                    Vadavalli, Coimbatore &amp; Adhiyaman Kottai, Dharmapuri,
+                    Tamil Nadu
                   </span>
                 </li>
               </ul>
             </div>
           </div>
 
-          <div className="mt-10 flex flex-col sm:flex-row items-center justify-between gap-3 border-t border-white/10 pt-6 text-center sm:text-left text-xs text-[#9BB098]">
+          {/* Copyright & Backlink Row */}
+          <div className="flex flex-col sm:flex-row items-center justify-between gap-3 border-t border-white/10 pt-5 text-center sm:text-left text-xs text-[#8E9D8A]">
             <p>
-              &copy; {new Date().getFullYear()} {COMPANY.name} ({COMPANY.parentCompany}). All rights reserved.
+              &copy; {new Date().getFullYear()} {COMPANY.name} (
+              {COMPANY.parentCompany}). All rights reserved.
             </p>
             <p>
               Crafted and powered by{" "}
@@ -316,12 +331,86 @@ export function Footer() {
                 href="https://shriprocraft.com/"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="font-semibold text-[#CDE0B4] hover:text-white underline decoration-[#CDE0B4]/40 transition-colors"
+                className="font-semibold text-[#C9EE63] hover:text-white underline decoration-[#C9EE63]/40 transition-colors"
               >
                 Shri Pro Craft
               </a>
             </p>
           </div>
+        </div>
+
+        {/* Oversized Animated Dancing Wordmark + Lush Botanical Grass & Leaves Overlay */}
+        <div
+          aria-hidden="true"
+          className="relative mt-2 select-none overflow-hidden pt-6"
+        >
+          <p className="flex items-end justify-center font-extrabold tracking-[-0.04em] leading-[0.82] text-[#EFF5E8] text-[22vw] sm:text-[18vw] lg:text-[15.5rem] whitespace-nowrap">
+            {"Unigrow".split("").map((char, idx) => (
+              <motion.span
+                key={char + idx}
+                className="inline-block origin-bottom"
+                animate={
+                  prefersReduced
+                    ? undefined
+                    : {
+                        y: [0, -16, 4, -8, 0],
+                        rotate: [0, -3.5, 3, -2, 0],
+                        scaleY: [1, 1.04, 0.97, 1.02, 1],
+                      }
+                }
+                transition={{
+                  duration: 3.4,
+                  repeat: Infinity,
+                  ease: "easeInOut",
+                  delay: idx * 0.16,
+                }}
+              >
+                {char}
+              </motion.span>
+            ))}
+          </p>
+
+          {/* Left Lush Grass Tuft SVG */}
+          <svg
+            viewBox="0 0 360 180"
+            className="pointer-events-none absolute -bottom-1 left-0 h-28 sm:h-40 lg:h-48 w-auto"
+            fill="none"
+          >
+            <path d="M12 180 C16 115 4 55 -8 10 C18 65 28 125 28 180 Z" fill="#4E6E2A" />
+            <path d="M28 180 C38 110 30 42 18 0 C44 54 52 118 46 180 Z" fill="#6D9737" />
+            <path d="M46 180 C58 124 68 65 86 18 C78 80 68 135 64 180 Z" fill="#3D5920" />
+            <path d="M62 180 C76 112 96 60 124 22 C102 82 88 132 82 180 Z" fill="#7CA844" />
+            <path d="M84 180 C92 128 118 76 146 42 C122 92 108 138 102 180 Z" fill="#527829" />
+            <path d="M104 180 C118 136 142 98 168 68 C142 112 126 146 122 180 Z" fill="#88B54C" opacity="0.85" />
+          </svg>
+
+          {/* Right Lush Grass Tuft SVG */}
+          <svg
+            viewBox="0 0 360 180"
+            className="pointer-events-none absolute -bottom-1 right-0 h-28 sm:h-40 lg:h-48 w-auto"
+            fill="none"
+          >
+            <path d="M348 180 C342 115 354 55 366 10 C340 65 330 125 330 180 Z" fill="#4E6E2A" />
+            <path d="M332 180 C322 110 330 42 342 0 C316 54 308 118 314 180 Z" fill="#6D9737" />
+            <path d="M312 180 C300 124 290 65 272 18 C280 80 290 135 294 180 Z" fill="#3D5920" />
+            <path d="M296 180 C282 112 262 60 234 22 C256 82 270 132 276 180 Z" fill="#7CA844" />
+            <path d="M274 180 C266 128 240 76 212 42 C236 92 250 138 256 180 Z" fill="#527829" />
+            <path d="M254 180 C240 136 216 98 190 68 C216 112 232 146 236 180 Z" fill="#88B54C" opacity="0.85" />
+          </svg>
+
+          {/* Subtle Floating Botanical Leaves Over Wordmark */}
+          <svg
+            viewBox="0 0 800 160"
+            className="pointer-events-none absolute inset-0 h-full w-full opacity-80"
+            fill="none"
+          >
+            <ellipse cx="220" cy="48" rx="9" ry="4" transform="rotate(-28 220 48)" fill="#6D9737" />
+            <ellipse cx="248" cy="72" rx="7" ry="3.2" transform="rotate(24 248 72)" fill="#88B54C" />
+            <ellipse cx="385" cy="36" rx="8" ry="3.5" transform="rotate(-42 385 36)" fill="#527829" />
+            <ellipse cx="420" cy="64" rx="10" ry="4.2" transform="rotate(18 420 64)" fill="#7CA844" />
+            <ellipse cx="565" cy="46" rx="7.5" ry="3.4" transform="rotate(-18 565 46)" fill="#88B54C" />
+            <ellipse cx="595" cy="78" rx="9" ry="3.8" transform="rotate(35 595 78)" fill="#4E6E2A" />
+          </svg>
         </div>
       </footer>
     </div>

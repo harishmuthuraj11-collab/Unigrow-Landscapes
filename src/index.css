@@ -15,6 +15,10 @@
   --green-olive-hover: #3f5a21;
   --green-ribbon: #b4c791;
   --border-subtle: #e4ebe0;
+  --color-background: #ffffff;
+  --color-foreground: #182919;
+  --color-primary: #4e6e2a;
+  --color-muted-foreground: #6c786a;
   --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
   --font-script: "Caveat", cursive;
 }

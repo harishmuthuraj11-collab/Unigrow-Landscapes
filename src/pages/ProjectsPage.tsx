@@ -25,12 +25,17 @@ export function ProjectsPage({
   onOpenQuote: (defaultService?: string) => void;
 }) {
   const [searchParams, setSearchParams] = useSearchParams();
-  const initialCat = (searchParams.get("category") || "All") as ProjectCategory;
-  const [category, setCategory] = useState<ProjectCategory>(
-    PROJECT_CATEGORIES.includes(initialCat) ? initialCat : "All"
-  );
+  const urlCat = (searchParams.get("category") || "All") as ProjectCategory;
+  const resolvedUrlCat: ProjectCategory = PROJECT_CATEGORIES.includes(urlCat)
+    ? urlCat
+    : "All";
+  const [category, setCategory] = useState<ProjectCategory>(resolvedUrlCat);
   const [lightbox, setLightbox] = useState<ProjectItem | null>(null);
   const [activeProjectIdx, setActiveProjectIdx] = useState(0);
+
+  useEffect(() => {
+    setCategory(resolvedUrlCat);
+  }, [resolvedUrlCat]);
 
   const filtered = useMemo(() => {
     if (category === "All") return PROJECTS;

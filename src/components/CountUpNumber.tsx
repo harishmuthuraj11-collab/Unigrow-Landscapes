@@ -26,6 +26,8 @@ export function CountUpNumber({
       return;
     }
 
+    let rafId = 0;
+
     const observer = new IntersectionObserver(
       (entries) => {
         if (entries[0]?.isIntersecting) {
@@ -36,12 +38,12 @@ export function CountUpNumber({
             const eased = t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
             setValue(Math.round(target * eased));
             if (t < 1) {
-              requestAnimationFrame(step);
+              rafId = requestAnimationFrame(step);
             } else {
               setValue(target);
             }
           };
-          requestAnimationFrame(step);
+          rafId = requestAnimationFrame(step);
           observer.disconnect();
         }
       },
@@ -49,7 +51,10 @@ export function CountUpNumber({
     );
 
     observer.observe(el);
-    return () => observer.disconnect();
+    return () => {
+      observer.disconnect();
+      if (rafId) cancelAnimationFrame(rafId);
+    };
   }, [target, durationMs, hasAnimated]);
 
   return (

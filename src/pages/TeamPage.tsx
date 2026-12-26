@@ -1,7 +1,7 @@
 import { TEAM_MEMBERS } from "../data/team";
 import { SectionReveal } from "../components/SectionReveal";
 import { FadeIn } from "../components/FadeIn";
-import { ManagementTeamDeck } from "../components/ManagementTeamDeck";
+import { MagicTransform } from "../components/ui/magic-transform";
 import { Users, Leaf } from "lucide-react";
 
 const TECHNICAL_DISCIPLINES = [
@@ -81,7 +81,11 @@ export function TeamPage() {
           <h2 className="text-2xl sm:text-3xl font-extrabold text-[#182919] mb-6">
             Management Team
           </h2>
-          <ManagementTeamDeck members={management} />
+          <MagicTransform
+            members={management}
+            badgeLabel="Management Team"
+            axisColor="#4E6E2A"
+          />
         </div>
 
         {/* Technical Team */}
@@ -105,9 +109,10 @@ export function TeamPage() {
             </div>
           </div>
 
-          <ManagementTeamDeck
+          <MagicTransform
             members={technical}
-            labelPrefix="technical team member"
+            badgeLabel="Technical & Field Specialists"
+            axisColor="#2A7B5C"
           />
         </div>
       </div>

@@ -20,6 +20,7 @@ const NAV_LINKS: ScrollMorphNavLink[] = [
   { to: "/services", label: "Services" },
   { to: "/products", label: "Products" },
   { to: "/projects", label: "Projects" },
+  { to: "/exports", label: "Exports" },
   { to: "/about", label: "About Us" },
   { to: "/team", label: "Team" },
   { to: "/blog", label: "Blog" },

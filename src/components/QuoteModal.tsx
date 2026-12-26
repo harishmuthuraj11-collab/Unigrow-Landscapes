@@ -1,3 +1,4 @@
+import { useEffect } from "react";
 import { X } from "lucide-react";
 import { EnquiryForm } from "./EnquiryForm";
 import { COMPANY } from "../data/company";
@@ -15,6 +16,15 @@ export function QuoteModal({
   defaultProduct,
   onClose,
 }: QuoteModalProps) {
+  useEffect(() => {
+    if (!open) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") onClose();
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [open, onClose]);
+
   if (!open) return null;
 
   return (
@@ -22,6 +32,9 @@ export function QuoteModal({
       role="dialog"
       aria-modal="true"
       aria-label="Request a Free Consultation or Quote"
+      onClick={(e) => {
+        if (e.target === e.currentTarget) onClose();
+      }}
       className="fixed inset-0 z-[80] flex items-center justify-center bg-[#182919]/50 backdrop-blur-sm p-4 overflow-y-auto"
     >
       <div className="relative w-full max-w-2xl rounded-3xl border border-[#E4EBE0] bg-white p-6 sm:p-8 shadow-2xl my-8 text-[#182919]">
